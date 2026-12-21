@@ -1,9 +1,12 @@
 {
   "name": "dawa-design-engine",
-  "version": "0.1.1",
-  "description": "Dependency-free design system utilities",
+  "version": "0.2.0",
+  "description": "Dependency-free design system, colour, typography, token and RTL utilities",
   "type": "module",
-  "exports": "./src/index.js",
+  "exports": {
+    "types": "./src/index.d.ts",
+    "import": "./src/index.js"
+  },
   "scripts": {
     "test": "node --test"
   },
@@ -13,8 +16,10 @@
   "license": "MIT",
   "files": [
     "src",
+    "docs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
@@ -27,6 +32,10 @@
     "accessibility",
     "typography",
     "rtl",
-    "colour"
-  ]
+    "colour",
+    "typescript",
+    "spacing",
+    "brand-design"
+  ],
+  "types": "./src/index.d.ts"
 }
