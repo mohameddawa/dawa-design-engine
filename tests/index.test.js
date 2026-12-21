@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {hexToRgb,rgbToHex,hexToHsl,contrastRatio,contrastReport,typographyScale,tokensToCss,logicalSide} from '../src/index.js';
+test('short hex expands',()=>assert.deepEqual(hexToRgb('#abc'),[170,187,204]));
+test('RGB round trip',()=>assert.equal(rgbToHex(hexToRgb('#123456')),'#123456'));
+test('invalid colours rejected',()=>{assert.throws(()=>hexToRgb('#abcd'));assert.throws(()=>rgbToHex([256,0,0]));});
+test('HSL primary red',()=>assert.deepEqual(hexToHsl('#ff0000'),[0,100,50]));
+test('contrast endpoints',()=>{assert.equal(contrastRatio('#000','#fff'),21);assert.equal(contrastRatio('#fff','#fff'),1);});
+test('WCAG report',()=>assert.equal(contrastReport('#777','#fff').aaNormal,false));
+test('typography scale',()=>assert.deepEqual(typographyScale(16,1.25,3),[16,20,25]));
+test('nested tokens',()=>assert.equal(tokensToCss({color:{primary:'#123456'}}),':root {\n  --color-primary: #123456;\n}'));
+test('unsafe and duplicate tokens rejected',()=>{assert.throws(()=>tokensToCss({x:'red; color:blue'}));assert.throws(()=>tokensToCss({'a-b':1,a:{b:2}}));});
+test('RTL logical sides',()=>{assert.equal(logicalSide('left','rtl'),'inline-end');assert.equal(logicalSide('right','rtl'),'inline-start');assert.equal(logicalSide('left'),'inline-start');});
