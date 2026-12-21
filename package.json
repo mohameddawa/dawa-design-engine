@@ -1,6 +1,6 @@
 {
   "name": "dawa-design-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dependency-free design system utilities",
   "type": "module",
   "exports": "./src/index.js",
@@ -19,5 +19,14 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mohameddawa/dawa-design-engine.git"
-  }
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "wcag",
+    "accessibility",
+    "typography",
+    "rtl",
+    "colour"
+  ]
 }
