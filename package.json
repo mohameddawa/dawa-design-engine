@@ -1,0 +1,23 @@
+{
+  "name": "dawa-design-engine",
+  "version": "0.1.0",
+  "description": "Dependency-free design system utilities",
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohameddawa/dawa-design-engine.git"
+  }
+}
