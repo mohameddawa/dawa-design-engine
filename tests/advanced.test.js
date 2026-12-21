@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mixColors,colorRamp,contrastMatrix,spacingScale,fluidTypography,validateTokens,tokensToJson,physicalSide} from '../src/index.js';
+test('mix endpoints and midpoint',()=>{assert.equal(mixColors('#000','#fff',0),'#000000');assert.equal(mixColors('#000','#fff',1),'#ffffff');assert.equal(mixColors('#000','#fff'),'#808080');});
+test('mix rejects invalid inputs',()=>{assert.throws(()=>mixColors('#000','#fff',2));assert.throws(()=>mixColors('red','#fff'));});
+test('ramp includes endpoints',()=>assert.deepEqual(colorRamp('#000','#fff',3),['#000000','#808080','#ffffff']));
+test('ramp rejects invalid steps',()=>assert.throws(()=>colorRamp('#000','#fff',1)));
+test('matrix compares unique pairs',()=>{const r=contrastMatrix({black:'#000',white:'#fff',grey:'#777'});assert.equal(r.length,3);assert.equal(r[0].ratio,21);assert.equal(r[0].aaNormal,true);});
+test('matrix validates singleton',()=>assert.throws(()=>contrastMatrix({bad:'red'})));
+test('spacing includes zero',()=>assert.deepEqual(spacingScale(4,4),[0,4,8,12]));
+test('spacing rejects invalid values',()=>assert.throws(()=>spacingScale(0)));
+test('fluid typography',()=>assert.equal(fluidTypography(16,32,400,1200),'clamp(16px, 2vw + 8px, 32px)'));
+test('fluid typography negative intercept',()=>assert.equal(fluidTypography(10,30,500,1000),'clamp(10px, 4vw - 10px, 30px)'));
+test('fluid typography rejects reversed viewport',()=>assert.throws(()=>fluidTypography(16,32,800,400)));
+test('token validation',()=>{assert.deepEqual(validateTokens({x:1}),{valid:true,errors:[]});assert.equal(validateTokens({x:'red;'}).valid,false);});
+test('JSON export round trip',()=>assert.deepEqual(JSON.parse(tokensToJson({space:{small:4}})),{space:{small:4}}));
+test('JSON export rejects invalid tokens',()=>assert.throws(()=>tokensToJson({x:null})));
+test('physical sides',()=>{assert.equal(physicalSide('inline-start','rtl'),'right');assert.equal(physicalSide('inline-end'),'right');assert.throws(()=>physicalSide('top'));});
