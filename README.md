@@ -4,10 +4,16 @@ An early-stage, dependency-free JavaScript toolkit for design systems and multil
 
 ## Usage
 
-Requires Node.js 20+. Clone this repository and run `npm test`. Import directly from `./src/index.js` or install from the Git repository.
+Requires Node.js 20+. Install the published package:
+
+```sh
+npm install dawa-design-engine
+```
+
+For the initial 0.1.0 release, use `npm install dawa-design-engine@0.1.0` explicitly. For development, clone the repository and run `npm test`.
 
 ```js
-import { tokensToCss, contrastReport, typographyScale, logicalSide, hexToRgb, rgbToHex, hexToHsl } from './src/index.js';
+import { tokensToCss, contrastReport, typographyScale, logicalSide, hexToRgb, rgbToHex, hexToHsl } from 'dawa-design-engine';
 console.log(tokensToCss({ color: { primary: '#123456' }, spacing: { small: '8px' } }));
 console.log(contrastReport('#000', '#fff'));
 console.log(typographyScale(16, 1.25, 5));
@@ -24,7 +30,7 @@ console.log(logicalSide('left', 'rtl'));
 
 ## Status
 
-Initial development version 0.1.0. No adoption or download metrics are claimed. Figma integration and full design-token specification support are future work. Not yet published to npm.
+Early development release. No adoption or download metrics are claimed. Figma integration and full design-token specification support are future work. Published on [npm](https://www.npmjs.com/package/dawa-design-engine).
 
 ## Contributing
 
