@@ -1,37 +1,45 @@
 # DAWA Design Engine
 
-An early-stage, dependency-free JavaScript toolkit for design systems and multilingual creative workflows. Maintained by Mohamed Dawa, with AI-assisted development.
+Dependency-free JavaScript utilities for design systems, brand workflows and multilingual interfaces. Maintained by Mohamed Dawa, with AI-assisted development.
 
-## Usage
+[Package on npm](https://www.npmjs.com/package/dawa-design-engine) · [API reference](docs/API.md) · [Roadmap](ROADMAP.md)
 
-Requires Node.js 20+. Install the published package:
+## Installation
+
+Requires Node.js 20+ and ESM.
 
 ```sh
 npm install dawa-design-engine
 ```
 
-For the initial 0.1.0 release, use `npm install dawa-design-engine@0.1.0` explicitly. For development, clone the repository and run `npm test`.
+The 0.2.0 features below require version 0.2.0; check the npm versions page for availability.
+
+## Example
 
 ```js
-import { tokensToCss, contrastReport, typographyScale, logicalSide, hexToRgb, rgbToHex, hexToHsl } from 'dawa-design-engine';
-console.log(tokensToCss({ color: { primary: '#123456' }, spacing: { small: '8px' } }));
-console.log(contrastReport('#000', '#fff'));
-console.log(typographyScale(16, 1.25, 5));
-console.log(logicalSide('left', 'rtl'));
+import { colorRamp, contrastMatrix, spacingScale, fluidTypography, tokensToCss, physicalSide } from 'dawa-design-engine';
+const palette = { ink: '#123456', paper: '#fff' };
+console.log(colorRamp(palette.ink, palette.paper, 5));
+console.log(contrastMatrix(palette));
+console.log(spacingScale(4, 5));
+console.log(fluidTypography(16, 32));
+console.log(tokensToCss({ color: palette, spacing: { small: '8px' } }));
+console.log(physicalSide('inline-start', 'rtl'));
 ```
 
-## Scope
+## Capabilities
 
-- HEX/RGB conversion and HEX to HSL (opaque colours only).
-- WCAG contrast ratios and AA/AAA thresholds for text; not a complete accessibility audit.
-- Typography scales in caller-selected units.
-- Nested token export with deliberately restricted CSS value syntax; functions, URLs and quoted strings are not supported.
-- Logical inline sides for horizontal LTR/RTL layouts.
+- Opaque HEX/RGB/HSL conversion, sRGB colour mixing and ramps.
+- WCAG text contrast ratios, reports and pairwise palette matrices.
+- Geometric typography, fluid CSS sizing and linear spacing scales.
+- Restricted nested token validation, CSS and JSON export.
+- Horizontal logical/physical side mapping for LTR and RTL.
+- TypeScript declarations included; no runtime dependencies.
 
-## Status
+## Limits
 
-Early development release. No adoption or download metrics are claimed. Figma integration and full design-token specification support are future work. Published on [npm](https://www.npmjs.com/package/dawa-design-engine).
+Not a full accessibility audit, perceptual colour engine or DTCG implementation. CSS values are intentionally restricted; fluid sizing needs zoom testing. Figma integration is future work. No external adoption metrics are claimed.
 
-## Contributing
+## Development and community
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).
+Run `npm test` with Node.js 20+. See [contributing](CONTRIBUTING.md), [conduct](CODE_OF_CONDUCT.md), [security](SECURITY.md), and [changelog](CHANGELOG.md). MIT licensed.
