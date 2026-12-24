@@ -1,6 +1,6 @@
 # DAWA Design Engine — Studio preview
 
-A free bilingual browser-native workspace built on the same source module as the npm package. No framework, server, account, analytics or external runtime dependency is required.
+A free bilingual browser-native workspace by [DAWA STUDIO](https://dawastudio.com), created by [Mohamed Dawa](https://www.behance.net/mohameddawa), built on the same source module as the npm package. No framework, server, account, analytics or external runtime dependency is required. The original studio logo is used as supplied; see [brand asset guidance](../BRAND_ASSETS.md). Social sharing uses the public Studio URL, separately from saved workspace state.
 
 ## Features
 

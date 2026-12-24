@@ -7,7 +7,7 @@ import { assets, buildPlayground } from '../scripts/build-playground.mjs';
 
 const dist=await buildPlayground();
 const allow=new Set(assets);
-const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8'};
+const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',webp:'image/webp'};
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
   const file=path==='/'?'index.html':path.slice(1);
@@ -26,6 +26,11 @@ try{
   await page.goto(origin);
   await page.locator('#ramp .swatch').last().waitFor();
   assert.equal(await page.locator('#ramp .swatch').count(),7);
+  assert.equal(await page.locator('.brand-mark').evaluate(img=>img.complete&&img.naturalWidth),656);
+  assert.equal(await page.locator('.footer-lockup img').evaluate(img=>img.complete&&img.naturalWidth),2048);
+  assert.equal(await page.locator('#studio-site').getAttribute('href'),'https://dawastudio.com');
+  assert.equal(await page.locator('#founder-portfolio').getAttribute('href'),'https://www.behance.net/mohameddawa');
+  assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'),/dawa-studio-lockup\.webp$/);
   assert.equal(await page.locator('#contrast tr').count(),6);
   assert.equal(await page.locator('#grid-preview .grid-column').count(),12);
   await page.locator('#grid-width').fill('1200');await page.locator('#grid-width').press('Enter');

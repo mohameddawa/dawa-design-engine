@@ -8,6 +8,8 @@ const words={
 };
 Object.assign(words.en,{gridTitle:'Layout grid builder',gridNote:'Equal-width columns · px',gridWidth:'Artboard width',gridColumns:'Columns',gridMargin:'Margin',gridGutter:'Gutter',columnWidth:'Column width',contentWidth:'Content width',gridLimit:'Margins and gutters are limited to keep every column usable.',copyGrid:'Copy grid CSS',canvasTitle:'Artboard size calculator',canvasNote:'Pixel dimensions',aspect:'Aspect ratio',canvasWidth:'Width (px)',canvasSize:'Output dimensions',rounding:'Height is rounded to the nearest pixel.',copyDimensions:'Copy dimensions',layoutCopied:'Copied to clipboard.',layoutCopyFailed:'Clipboard unavailable. The layout values are included in token exports.'});
 Object.assign(words.ar,{gridTitle:'منشئ شبكات التصميم',gridNote:'أعمدة متساوية العرض · px',gridWidth:'عرض لوحة التصميم',gridColumns:'الأعمدة',gridMargin:'الهامش',gridGutter:'الفراغ بين الأعمدة',columnWidth:'عرض العمود',contentWidth:'عرض المحتوى',gridLimit:'تُضبط الهوامش والفراغات للحفاظ على عرض مناسب لكل عمود.',copyGrid:'نسخ CSS للشبكة',canvasTitle:'حاسبة أبعاد التصميم',canvasNote:'الأبعاد بالبكسل',aspect:'نسبة الأبعاد',canvasWidth:'العرض (px)',canvasSize:'الأبعاد الناتجة',rounding:'يُقرّب الارتفاع إلى أقرب بكسل.',copyDimensions:'نسخ الأبعاد',layoutCopied:'تم النسخ إلى الحافظة.',layoutCopyFailed:'الحافظة غير متاحة. تتضمن ملفات رموز التصميم قيم الشبكة والأبعاد.'});
+Object.assign(words.en,{byStudio:'A project by DAWA STUDIO',founder:'Created by Mohamed Dawa.',freeCore:'A free, open-source creative workspace for designers.',studioSite:'Studio website',portfolio:'Design portfolio',shareStudio:'Share Studio',studioShareLink:'Studio link',studioCopied:'Studio link copied.',studioCopyFallback:'Copy the selected link to share the Studio.'});
+Object.assign(words.ar,{byStudio:'مشروع من DAWA STUDIO',founder:'من إبداع محمد ضوهـ.',freeCore:'مساحة إبداعية مجانية ومفتوحة المصدر للمصممين.',studioSite:'موقع الاستوديو',portfolio:'معرض الأعمال',shareStudio:'شارك المنصة',studioShareLink:'رابط المنصة',studioCopied:'تم نسخ رابط المنصة.',studioCopyFallback:'انسخ الرابط المحدد لمشاركة المنصة.'});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -150,6 +152,16 @@ $('share').addEventListener('click',async()=>{
   const field=$('share-url');field.value=url.href;field.hidden=false;$('share-label').hidden=false;
   try{await navigator.clipboard.writeText(url.href);$('status').textContent=t('shared');}
   catch{field.focus();field.select();$('status').textContent=t('shareFailed');}
+});
+$('share-studio').addEventListener('click',async()=>{
+  const url='https://mohameddawa.github.io/dawa-design-engine/';
+  const field=$('studio-share-url'),label=$('studio-share-label'),status=$('studio-share-status');
+  if(typeof navigator.share==='function'){
+    try{await navigator.share({title:'DAWA Design Engine — Studio',url});return;}catch(error){if(error.name==='AbortError')return;}
+  }
+  field.value=url;field.hidden=false;label.hidden=false;
+  try{await navigator.clipboard.writeText(url);status.textContent=t('studioCopied');}
+  catch{field.focus();field.select();status.textContent=t('studioCopyFallback');}
 });
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#state=')){state=readSaved();render();}});
 render();

@@ -48,6 +48,8 @@ test('grid and artboard tools compute precise output and maintain valid geometry
   const good=deriveLayout({width:1200,columns:8,margin:80,gutter:24,outputWidth:1920,aspect:'16:9'});
   assert.equal(good.contentWidth,1040);assert.equal(good.columnWidth,109);assert.equal(good.outputHeight,1080);
   assert.match(good.css,/repeat\(8, minmax\(0, 1fr\)\)/);
+  assert.match(good.css,/width: 1200px;/);
+  assert.match(deriveLayout({...good.settings,width:1440}).css,/width: 1440px;/);
   const narrow=deriveLayout({width:320,columns:24,margin:160,gutter:64,aspect:'invalid'});
   assert.ok(narrow.columnWidth>=1);assert.equal(narrow.settings.aspect,'4:5');
   assert.equal(deriveLayout({columns:1,gutter:64}).settings.gutter,0);

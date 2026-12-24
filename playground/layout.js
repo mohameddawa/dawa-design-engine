@@ -20,5 +20,5 @@ export function deriveLayout(input){
   const outputHeight=Math.round(outputWidth*b/a);
   return {settings,contentWidth,columnWidth,outputHeight,ratio:a/b,
     marginPercent:margin/width*100,gutterPercent:gutter/contentWidth*100,
-    css:'.layout-grid {\n  display: grid;\n  grid-template-columns: repeat('+columns+', minmax(0, 1fr));\n  gap: '+gutter+'px;\n  padding-inline: '+margin+'px;\n  box-sizing: border-box;\n}'};
+    css:'.layout-grid {\n  display: grid;\n  width: '+width+'px;\n  grid-template-columns: repeat('+columns+', minmax(0, 1fr));\n  gap: '+gutter+'px;\n  padding-inline: '+margin+'px;\n  box-sizing: border-box;\n}'};
 }
