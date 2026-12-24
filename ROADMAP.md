@@ -7,7 +7,7 @@
 - 0.1.x: core utilities and npm publishing.
 - 0.2.0: colour interpolation, contrast matrices, spacing, fluid typography, token validation and TypeScript declarations.
 - Studio public preview: bilingual playground, palette and contrast tools, type and spacing, RTL, token exports, local persistence and share links.
-- Layout foundations: grids and artboard sizing. Next: project collections and validated import/export.
+- Layout foundations: grids and artboard sizing. Brand foundations: live project brief and printable HTML brand board. Next: project collections and validated import/export.
 
 ## Expansion tracks (prioritised by workflow value)
 

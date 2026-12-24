@@ -35,7 +35,7 @@
   <div class="intro">
     <div><p class="eyebrow" data-i="eyebrow">OPEN SOURCE · DESIGN WORKSPACE</p>
     <h1 data-i="title">Build a design system.<br>Make it yours.</h1>
-    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p></div>
+    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p><a class="tool-jump" href="#brand-guidelines" data-i="jumpBrand">Create a brand board ↓</a></div>
     <button type="button" id="reset" class="quiet" data-i="reset">Reset workspace</button>
   </div>
   <noscript>This playground requires JavaScript to calculate and export your design tokens.</noscript>
@@ -110,6 +110,19 @@
           </div>
           <div class="canvas-preview" aria-hidden="true"><div id="canvas-shape"></div></div>
         </div>
+      </section>
+      <section class="panel brand-workbench" id="brand-guidelines" aria-labelledby="brand-title">
+        <div class="section-head"><h2 id="brand-title" data-i="brandTitle">Brand guidelines generator</h2><span class="small" data-i="brandLocal">Local to this browser</span></div>
+        <p class="small brand-intro" data-i="brandIntro">Turn your live design system into a client-ready brand foundations document.</p>
+        <div class="brief-fields">
+          <label for="brief-name"><span data-i="briefName">Brand / project name</span><input id="brief-name" type="text" maxlength="80" dir="auto" autocomplete="off"></label>
+          <label for="brief-tagline"><span data-i="briefTagline">Tagline</span><input id="brief-tagline" type="text" maxlength="140" dir="auto" autocomplete="off"></label>
+          <label for="brief-description" class="brief-full"><span data-i="briefDescription">Brand direction / concept</span><textarea id="brief-description" maxlength="400" rows="3" dir="auto"></textarea></label>
+        </div>
+        <div class="actions brand-actions"><button id="download-brand" type="button" class="primary" data-i="downloadBrand">Download brand board (HTML)</button><button id="clear-brief" type="button" data-i="clearBrief">Clear brief</button></div>
+        <p class="small" data-i="brandPrivacy">Open the downloaded HTML to print or save as PDF. Brief text stays in this browser and is included in the downloaded document, not workspace share links or tokens.</p>
+        <p class="status" id="brand-status" role="status"></p>
+        <div id="brand-board"></div>
       </section>
       <section class="panel export" aria-labelledby="export-title">
         <h2 id="export-title" data-i="export">Export design tokens</h2>
