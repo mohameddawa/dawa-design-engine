@@ -1,12 +1,14 @@
 import { rgbToHex, hexToRgb, colorRamp, contrastMatrix, typographyScale, spacingScale, fluidTypography, tokensToCss, tokensToJson } from '../src/index.js';
 
+import { DEFAULT_LAYOUT, normaliseLayout, deriveLayout } from './layout.js';
+
 export const PRESETS = Object.freeze({
   studio: Object.freeze({primary:'#275d55',accent:'#bb7e3f',surface:'#f4f1e9',ink:'#172b28'}),
   editorial: Object.freeze({primary:'#343353',accent:'#b54856',surface:'#faf4ef',ink:'#232034'}),
   mono: Object.freeze({primary:'#343434',accent:'#787878',surface:'#f5f5f5',ink:'#141414'})
 });
 export const ROLES = Object.freeze(['primary','accent','surface','ink']);
-export const DEFAULT = Object.freeze({palette:PRESETS.studio,base:16,ratio:1.25,spacing:4,lang:'en',direction:'ltr'});
+export const DEFAULT = Object.freeze({palette:PRESETS.studio,base:16,ratio:1.25,spacing:4,lang:'en',direction:'ltr',layout:DEFAULT_LAYOUT});
 const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const numeric = (value, min, max, fallback, decimals=0) =>
   typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
@@ -24,7 +26,8 @@ export function normalise(input) {
     ratio:numeric(data.ratio,1.1,1.6,DEFAULT.ratio,2),
     spacing:numeric(data.spacing,2,12,DEFAULT.spacing),
     lang:data.lang==='ar'?'ar':'en',
-    direction:data.direction==='rtl'?'rtl':'ltr'
+    direction:data.direction==='rtl'?'rtl':'ltr',
+    layout:normaliseLayout(data.layout)
   };
 }
 export function encodeState(state) {
@@ -44,8 +47,9 @@ export function derive(input) {
   const ramp=colorRamp(state.palette.primary,state.palette.surface,7);
   const matrix=contrastMatrix(state.palette);
   const entries=(values)=>Object.fromEntries(values.map((amount,index)=>['step-'+index,amount+'px']));
+  const layout=deriveLayout(state.layout);
   const tokens={color:state.palette,typography:entries(type),spacing:entries(space),
-    layout:{direction:state.direction}};
-  return {state,type,space,ramp,matrix,fluid:fluidTypography(type[0],type.at(-1)),
+    layout:{direction:state.direction,grid:{width:layout.settings.width+'px',columns:layout.settings.columns,margin:layout.settings.margin+'px',gutter:layout.settings.gutter+'px'},canvas:{width:layout.settings.outputWidth+'px',height:layout.outputHeight+'px'}}};
+  return {state,type,space,ramp,matrix,layout,fluid:fluidTypography(type[0],type.at(-1)),
     json:tokensToJson(tokens),css:tokensToCss(tokens)};
 }

@@ -27,6 +27,14 @@ try{
   await page.locator('#ramp .swatch').last().waitFor();
   assert.equal(await page.locator('#ramp .swatch').count(),7);
   assert.equal(await page.locator('#contrast tr').count(),6);
+  assert.equal(await page.locator('#grid-preview .grid-column').count(),12);
+  await page.locator('#grid-width').fill('1200');await page.locator('#grid-width').press('Enter');
+  await page.locator('#grid-columns').fill('8');await page.locator('#grid-columns').press('Enter');
+  assert.equal(await page.locator('#grid-preview .grid-column').count(),8);
+  assert.equal(await page.locator('#grid-column-width').textContent(),'109 px');
+  await page.locator('#canvas-aspect').selectOption('16:9');
+  await page.locator('#canvas-width').fill('1920');await page.locator('#canvas-width').press('Enter');
+  assert.equal(await page.locator('#canvas-size').textContent(),'1920 × 1080 px');
   await page.screenshot({path:'playground-preview.png',fullPage:true});
   await page.getByRole('button',{name:'Editorial'}).click();
   assert.equal(await page.locator('#hex-primary').inputValue(),'#343353');
@@ -47,7 +55,7 @@ try{
   const download=await downloadPromise;
   assert.equal(download.suggestedFilename(),'dawa-tokens.json');
   const json=JSON.parse(await readFile(await download.path(),'utf8'));
-  assert.equal(json.color.primary,'#aabbcc');assert.equal(json.typography['step-0'],'24px');
+  assert.equal(json.color.primary,'#aabbcc');assert.equal(json.typography['step-0'],'24px');assert.equal(json.layout.grid.columns,8);assert.equal(json.layout.canvas.height,'1080px');
   await page.locator('#share').click();
   const shared=await page.locator('#share-url').inputValue();
   const other=await browser.newContext();
@@ -55,6 +63,7 @@ try{
   await sharedPage.goto(shared);await sharedPage.locator('#ramp .swatch').last().waitFor();
   assert.equal(await sharedPage.locator('#hex-primary').inputValue(),'#aabbcc');
   assert.equal(await sharedPage.locator('html').getAttribute('lang'),'ar');
+  assert.equal(await sharedPage.locator('#grid-column-width').textContent(),'109 px');
   await other.close();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile layout must not overflow');
@@ -62,5 +71,5 @@ try{
   await page.locator('#reset').click();
   assert.equal(await page.locator('#hex-primary').inputValue(),'#275d55');
   assert.deepEqual(errors,[]);
-  console.log('Playground browser smoke passed: controls, persistence, RTL, JSON, sharing, mobile and reset.');
+  console.log('Playground browser smoke passed: controls, grid, artboard sizing, persistence, RTL, JSON, sharing, mobile and reset.');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

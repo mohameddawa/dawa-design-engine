@@ -6,6 +6,8 @@ const words={
   en:{nav:'Workspace navigation',skip:'Skip to workspace',eyebrow:'OPEN SOURCE · DESIGN WORKSPACE',title:'Build a design system. Make it yours.',intro:'Shape your palette, test contrast and generate reusable tokens in one workspace.',reset:'Reset workspace',controls:'System controls',presets:'Presets',studio:'Studio',editorial:'Editorial',mono:'Mono',palette:'Palette',primary:'Primary',accent:'Accent',surface:'Surface',ink:'Ink',scales:'Scales',base:'Base type size',ratio:'Type ratio',spacing:'Spacing unit',direction:'Preview direction',sampleBrand:'FORM / STUDIO',live:'LIVE PREVIEW',previewTitle:'Clarity in every detail.',previewText:'A visual language built from colour, type, rhythm and space.',sampleAction:'Explore the system',previewNote:'Live application of your tokens',ramp:'Colour ramp',rampNote:'Primary → surface · sRGB',contrast:'Contrast checks',pair:'Pair',contrastRatio:'Ratio',contrastNote:'AA and AAA use normal text thresholds (4.5:1 and 7:1). This is not a complete accessibility audit.',pass:'Pass',fail:'Fail',pairs:'AA pairs passed',typeScale:'Typography',spaceScale:'Spacing',fluid:'Fluid CSS size',export:'Export design tokens',json:'Download JSON',css:'Download CSS',copy:'Copy CSS',share:'Share workspace',privacy:'Changes are saved in this browser when available. Shared links contain your settings, not personal data.',shareLabel:'Shareable link',license:'MIT Licence',copied:'Copied to clipboard.',copyFailed:'Clipboard unavailable. You can download the CSS instead.',shared:'Shareable link copied.',shareFailed:'Copy the selected link to share your settings.',downloaded:'Download requested.',invalidHex:'Enter a valid #RGB or #RRGGBB colour.',resetDone:'Workspace reset.',typeSample:'Aa',choose:'Choose colour',hex:'Hex value'},
   ar:{nav:'التنقل في مساحة العمل',skip:'انتقل إلى مساحة العمل',eyebrow:'مفتوح المصدر · مساحة عمل التصميم',title:'ابنِ نظام تصميم. واجعله نظامك الخاص.',intro:'أنشئ لوحة ألوانك واختبر التباين وصدّر رموز التصميم القابلة لإعادة الاستخدام في مساحة واحدة.',reset:'إعادة الضبط',controls:'إعدادات النظام',presets:'قوالب جاهزة',studio:'استوديو',editorial:'تحريري',mono:'أحادي',palette:'لوحة الألوان',primary:'الأساسي',accent:'التمييز',surface:'الخلفية',ink:'النص',scales:'المقاييس',base:'حجم الخط الأساسي',ratio:'نسبة الخط',spacing:'وحدة المسافات',direction:'اتجاه المعاينة',sampleBrand:'فورم / استوديو',live:'معاينة مباشرة',previewTitle:'وضوح في كل تفصيل.',previewText:'لغة بصرية تتشكل من اللون والخط والإيقاع والمساحات.',sampleAction:'استكشف النظام',previewNote:'تطبيق مباشر لرموز التصميم',ramp:'تدرج الألوان',rampNote:'الأساسي ← الخلفية · sRGB',contrast:'اختبار التباين',pair:'زوج الألوان',contrastRatio:'النسبة',contrastNote:'تعتمد AA وAAA على حدود النص العادي (4.5:1 و7:1). لا يمثل ذلك تدقيقاً شاملاً لإمكانية الوصول.',pass:'ناجح',fail:'غير ناجح',pairs:'أزواج اجتازت AA',typeScale:'مقياس الخطوط',spaceScale:'مقياس المسافات',fluid:'حجم خط مرن CSS',export:'تصدير رموز التصميم',json:'تنزيل JSON',css:'تنزيل CSS',copy:'نسخ CSS',share:'مشاركة مساحة العمل',privacy:'تُحفظ التغييرات في هذا المتصفح عند إتاحة التخزين المحلي. تحتوي روابط المشاركة على الإعدادات لا البيانات الشخصية.',shareLabel:'رابط المشاركة',license:'ترخيص MIT',copied:'تم النسخ إلى الحافظة.',copyFailed:'الحافظة غير متاحة. يمكنك تنزيل CSS بدلاً من ذلك.',shared:'تم نسخ رابط المشاركة.',shareFailed:'انسخ الرابط المحدد لمشاركة إعداداتك.',downloaded:'تم طلب تنزيل الملف.',invalidHex:'أدخل لوناً صحيحاً بصيغة #RGB أو #RRGGBB.',resetDone:'تمت إعادة ضبط مساحة العمل.',typeSample:'أب',choose:'اختر لون',hex:'قيمة اللون'}
 };
+Object.assign(words.en,{gridTitle:'Layout grid builder',gridNote:'Equal-width columns · px',gridWidth:'Artboard width',gridColumns:'Columns',gridMargin:'Margin',gridGutter:'Gutter',columnWidth:'Column width',contentWidth:'Content width',gridLimit:'Margins and gutters are limited to keep every column usable.',copyGrid:'Copy grid CSS',canvasTitle:'Artboard size calculator',canvasNote:'Pixel dimensions',aspect:'Aspect ratio',canvasWidth:'Width (px)',canvasSize:'Output dimensions',rounding:'Height is rounded to the nearest pixel.',copyDimensions:'Copy dimensions',layoutCopied:'Copied to clipboard.',layoutCopyFailed:'Clipboard unavailable. The layout values are included in token exports.'});
+Object.assign(words.ar,{gridTitle:'منشئ شبكات التصميم',gridNote:'أعمدة متساوية العرض · px',gridWidth:'عرض لوحة التصميم',gridColumns:'الأعمدة',gridMargin:'الهامش',gridGutter:'الفراغ بين الأعمدة',columnWidth:'عرض العمود',contentWidth:'عرض المحتوى',gridLimit:'تُضبط الهوامش والفراغات للحفاظ على عرض مناسب لكل عمود.',copyGrid:'نسخ CSS للشبكة',canvasTitle:'حاسبة أبعاد التصميم',canvasNote:'الأبعاد بالبكسل',aspect:'نسبة الأبعاد',canvasWidth:'العرض (px)',canvasSize:'الأبعاد الناتجة',rounding:'يُقرّب الارتفاع إلى أقرب بكسل.',copyDimensions:'نسخ الأبعاد',layoutCopied:'تم النسخ إلى الحافظة.',layoutCopyFailed:'الحافظة غير متاحة. تتضمن ملفات رموز التصميم قيم الشبكة والأبعاد.'});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -55,6 +57,35 @@ document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListen
 document.querySelectorAll('input[name=direction]').forEach(input=>input.addEventListener('change',()=>update({direction:input.value})));
 $('language').addEventListener('click',()=>{const lang=state.lang==='en'?'ar':'en';update({lang,direction:lang==='ar'?'rtl':'ltr'});});
 $('reset').addEventListener('click',()=>{update({...DEFAULT,lang:state.lang,direction:state.lang==='ar'?'rtl':'ltr'});$('status').textContent=t('resetDone');});
+const layoutInputs={'grid-width':'width','grid-columns':'columns','grid-margin':'margin','grid-gutter':'gutter','canvas-width':'outputWidth'};
+for(const [id,key] of Object.entries(layoutInputs)){
+  $(id).addEventListener('change',()=>{const value=$(id).valueAsNumber;update({layout:{...state.layout,[key]:Number.isFinite(value)?value:state.layout[key]}});});
+  $(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$(id).blur();}});
+}
+$('canvas-aspect').addEventListener('change',()=>update({layout:{...state.layout,aspect:$('canvas-aspect').value}}));
+async function copyLayout(text){
+  try{await navigator.clipboard.writeText(text);$('status').textContent=t('layoutCopied');}
+  catch{$('status').textContent=t('layoutCopyFailed');}
+}
+$('copy-grid').addEventListener('click',()=>copyLayout(data.layout.css));
+$('copy-dimensions').addEventListener('click',()=>copyLayout(data.layout.settings.outputWidth+' × '+data.layout.outputHeight+' px'));
+function renderLayout(){
+  const layout=data.layout,settings=layout.settings;
+  for(const [id,key] of Object.entries(layoutInputs))$(id).value=String(settings[key]);
+  $('canvas-aspect').value=settings.aspect;
+  const preview=$('grid-preview');
+  preview.style.gridTemplateColumns='repeat('+settings.columns+', minmax(0, 1fr))';
+  preview.style.paddingInline=layout.marginPercent+'%';
+  preview.style.columnGap=layout.gutterPercent+'%';
+  preview.replaceChildren(...Array.from({length:settings.columns},()=>el('span','grid-column')));
+  $('grid-column-width').textContent=Number(layout.columnWidth.toFixed(2))+' px';
+  $('grid-content-width').textContent=layout.contentWidth+' px';
+  $('canvas-size').textContent=settings.outputWidth+' × '+layout.outputHeight+' px';
+  const shape=$('canvas-shape');
+  shape.style.width=Math.min(100,layout.ratio*100)+'%';
+  shape.style.height='auto';
+  shape.style.aspectRatio=settings.aspect.replace(':',' / ');
+}
 function render(){
   data=derive(state);
   document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
@@ -97,6 +128,7 @@ function render(){
     sample.style.fontSize=Math.min(size,72)+'px';row.append(sample,el('span','unit',size+' px'));return row;
   }));
   $('fluid-output').textContent=data.fluid;
+  renderLayout();
   $('space-scale').replaceChildren(...data.space.map(size=>{
     const row=el('div','space-row'),bar=el('span','space-bar'+(size===0?' zero':''));
     bar.style.width=(size/data.space.at(-1)*72)+'%';row.append(bar,el('span','unit',size+' px'));return row;

@@ -6,7 +6,7 @@ Dependency-free JavaScript utilities for design systems, brand workflows and mul
 
 ## Interactive Studio
 
-The bilingual browser playground is available in the source tree and prepared for GitHub Pages deployment. It supports live palettes, contrast, type and spacing scales, RTL preview, CSS/JSON export, local persistence and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
+[Open DAWA Design Engine Studio](https://mohameddawa.github.io/dawa-design-engine/) — the free bilingual browser workspace. It supports live palettes, contrast, type and spacing scales, RTL preview, layout grids, artboard sizing, CSS/JSON export, local persistence and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
 
 ## Installation
 

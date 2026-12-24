@@ -9,6 +9,7 @@ A free bilingual browser-native workspace built on the same source module as the
 - Type and spacing scales, fluid CSS preview, independent LTR/RTL preview and English/Arabic interface.
 - Validated CSS and JSON export, local browser persistence and versioned share links.
 - Responsive layouts, labelled native controls and keyboard navigation.
+- Adjustable equal-width column grids with validated margin/gutter geometry, CSS export and artboard sizing by aspect ratio. Grid and canvas settings are included in tokens and shared links.
 
 Tokens use the engine's restricted nested format, not full DTCG. Fluid sizing is displayed separately because the CSS token validator intentionally rejects arbitrary CSS functions. The live sample can deliberately use low-contrast user colours; inspect the contrast table. The page itself does not collect user data. Settings are kept locally or encoded in share URLs; do not include confidential data in share links.
 
@@ -16,8 +17,8 @@ Tokens use the engine's restricted nested format, not full DTCG. Fluid sizing is
 
 The static build copies only the HTML, CSS, JavaScript, engine and MIT licence to dist. Run the Playground verification workflow on each pull request. It builds, runs the unit suite and exercises the actual browser using Chromium, including persistence, Arabic/RTL, downloads, share links and mobile layout. Playwright is a pinned CI-only dependency, not a runtime dependency.
 
-In the repository's Settings → Pages, choose GitHub Actions as the publishing source once. The Deploy design playground workflow then publishes the tested static files from main; it can also be dispatched manually. The expected project URL is https://mohameddawa.github.io/dawa-design-engine/ once deployment succeeds.
+In the repository's Settings → Pages, choose GitHub Actions as the publishing source once. The Deploy design playground workflow then publishes the tested static files from main; it can also be dispatched manually. The public Studio preview is published at https://mohameddawa.github.io/dawa-design-engine/. Subsequent changes deploy after merge.
 
 ## Next milestones
 
-Cross-browser and keyboard journey checks, project collections, import/export round trips, richer accessibility guidance, printable brand guideline templates and Figma token interoperability. Add capabilities against published acceptance criteria, verify them in CI, and record changes before publishing a new tagged version.
+Cross-browser and keyboard journey checks, project collections, import/export round trips, visual identity and handoff workflows, asset preflight, richer accessibility guidance, printable brand guideline templates and Figma token interoperability. Add capabilities against published acceptance criteria, verify them in CI, and record changes before publishing a new tagged version.
