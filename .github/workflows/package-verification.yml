@@ -1,0 +1,42 @@
+name: Package verification
+on:
+  push:
+    branches: [main, 'quality/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+        source: [tarball, registry]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          registry-url: https://registry.npmjs.org
+      - name: Install and validate isolated consumer
+        env:
+          SOURCE: ${{ matrix.source }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          work="$(mktemp -d)"
+          if [ "$SOURCE" = tarball ]; then
+            npm pack --ignore-scripts --pack-destination "$work"
+            target="$work/dawa-design-engine-$(node -p "require('./package.json').version").tgz"
+          else
+            target="dawa-design-engine@0.2.0"
+          fi
+          cd "$work"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact "$target" typescript@5.9.3
+          cp "$root/verification/consumer.mts" .
+          ./node_modules/.bin/tsc --strict --module NodeNext --moduleResolution NodeNext --target ES2022 --outDir dist consumer.mts
+          node dist/consumer.mjs
