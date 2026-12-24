@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A free, open-source workspace for creating palettes, checking contrast and exporting design tokens.">
+  <meta name="color-scheme" content="light">
+  <title>DAWA Design Engine — Studio</title>
+  <link rel="stylesheet" href="./playground/styles.css">
+  <script type="module" src="./playground/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to workspace</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="DAWA Design Engine"><span class="mark" aria-hidden="true">D.</span><span>DAWA<span class="brand-sub">DESIGN ENGINE</span></span></a>
+  <nav aria-label="Workspace" data-aria="nav">
+    <a href="https://github.com/mohameddawa/dawa-design-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button type="button" id="language" lang="ar">العربية</button>
+  </nav>
+</header>
+<main id="main" class="shell">
+  <div class="intro">
+    <div><p class="eyebrow" data-i="eyebrow">OPEN SOURCE · DESIGN WORKSPACE</p>
+    <h1 data-i="title">Build a design system.<br>Make it yours.</h1>
+    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p></div>
+    <button type="button" id="reset" class="quiet" data-i="reset">Reset workspace</button>
+  </div>
+  <noscript>This playground requires JavaScript to calculate and export your design tokens.</noscript>
+  <div class="workspace">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title" data-i="controls">System controls</h2>
+      <fieldset><legend data-i="presets">Presets</legend>
+        <div class="preset-grid" id="presets">
+          <button type="button" data-preset="studio" data-i="studio">Studio</button>
+          <button type="button" data-preset="editorial" data-i="editorial">Editorial</button>
+          <button type="button" data-preset="mono" data-i="mono">Mono</button>
+        </div>
+      </fieldset>
+      <fieldset><legend data-i="palette">Palette</legend><div id="palette" class="palette-inputs"></div></fieldset>
+      <fieldset class="sliders"><legend data-i="scales">Scales</legend>
+        <label for="base"><span data-i="base">Base type size</span><output id="base-value" for="base">16 px</output></label>
+        <input id="base" type="range" min="12" max="24" step="1" value="16">
+        <label for="ratio"><span data-i="ratio">Type ratio</span><output id="ratio-value" for="ratio">1.25</output></label>
+        <input id="ratio" type="range" min="1.10" max="1.60" step="0.05" value="1.25">
+        <label for="spacing"><span data-i="spacing">Spacing unit</span><output id="spacing-value" for="spacing">4 px</output></label>
+        <input id="spacing" type="range" min="2" max="12" step="1" value="4">
+      </fieldset>
+      <fieldset><legend data-i="direction">Preview direction</legend>
+        <div class="direction-options"><label><input type="radio" name="direction" value="ltr" checked> LTR</label><label><input type="radio" name="direction" value="rtl"> RTL</label></div>
+      </fieldset>
+    </section>
+    <div class="results">
+      <section class="preview" id="preview" aria-labelledby="preview-title">
+        <div class="preview-top"><span class="sample-brand" data-i="sampleBrand">FORM / STUDIO</span><span class="preview-tag" data-i="live">LIVE PREVIEW</span></div>
+        <div class="preview-body"><div class="sample-symbol" aria-hidden="true"></div><h2 id="preview-title" data-i="previewTitle">Clarity in every detail.</h2>
+        <p data-i="previewText">A visual language built from colour, type, rhythm and space.</p>
+        <span class="sample-button" data-i="sampleAction">Explore the system</span></div>
+        <div class="preview-bottom"><span data-i="previewNote">Live application of your tokens</span><span id="preview-direction">LTR</span></div>
+      </section>
+      <section class="panel" aria-labelledby="ramp-title">
+        <div class="section-head"><h2 id="ramp-title" data-i="ramp">Colour ramp</h2><span class="small" data-i="rampNote">Primary → surface · sRGB</span></div>
+        <div id="ramp" class="ramp"></div>
+      </section>
+      <section class="panel" aria-labelledby="contrast-title">
+        <div class="section-head"><h2 id="contrast-title" data-i="contrast">Contrast checks</h2><span class="small" id="contrast-summary"></span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col" data-i="pair">Pair</th><th scope="col" data-i="contrastRatio">Ratio</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead><tbody id="contrast"></tbody></table></div>
+        <p class="small" data-i="contrastNote">AA and AAA use normal text thresholds (4.5:1 and 7:1). This is not a complete accessibility audit.</p>
+      </section>
+      <div class="scale-grid">
+        <section class="panel" aria-labelledby="type-title"><h2 id="type-title" data-i="typeScale">Typography</h2><div id="type-scale" class="type-scale"></div><p class="small" data-i="fluid">Fluid CSS size</p><code id="fluid-output" dir="ltr"></code></section>
+        <section class="panel" aria-labelledby="space-title"><h2 id="space-title" data-i="spaceScale">Spacing</h2><div id="space-scale" class="space-scale"></div></section>
+      </div>
+      <section class="panel export" aria-labelledby="export-title">
+        <h2 id="export-title" data-i="export">Export design tokens</h2>
+        <div class="actions">
+          <button type="button" id="json" class="primary" data-i="json">Download JSON</button>
+          <button type="button" id="css" data-i="css">Download CSS</button>
+          <button type="button" id="copy" data-i="copy">Copy CSS</button>
+          <button type="button" id="share" data-i="share">Share workspace</button>
+        </div>
+        <p class="small" data-i="privacy">Changes are saved in this browser when available. Shared links contain your settings, not personal data.</p>
+        <label for="share-url" id="share-label" data-i="shareLabel" hidden>Shareable link</label><input id="share-url" type="url" readonly hidden dir="ltr">
+        <p id="status" role="status" class="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><span>DAWA Design Engine · Studio Preview</span><a href="https://github.com/mohameddawa/dawa-design-engine/blob/main/LICENSE" data-i="license">MIT Licence</a></footer>
+</body>
+</html>

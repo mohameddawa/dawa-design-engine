@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.2.0 (prepared for release)
+## Unreleased — Studio preview
+
+- Add a browser-native interactive design workspace with English and Arabic interfaces, live palette and contrast checks, type and spacing scales, RTL/LTR preview, and CSS/JSON exports.
+- Add local state persistence, versioned settings share links and responsive layouts.
+- Add unit and Chromium smoke tests, isolated static build and GitHub Pages deployment workflow.
+- Verify npm 0.2.0 and packed tarballs using strict TypeScript consumers on Node.js 20 and 22.
+
+## 0.2.0
 
 - Add eight utilities for colour ramps, contrast matrices, spacing, fluid typography, token validation/JSON and physical sides.
 - Include TypeScript declarations and 15 additional unit tests.

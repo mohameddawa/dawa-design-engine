@@ -1,0 +1,123 @@
+import { contrastRatio, hexToRgb, rgbToHex } from '../src/index.js';
+import { DEFAULT, PRESETS, ROLES, normalise, encodeState, decodeState, derive } from './model.js';
+
+const $ = (id) => document.getElementById(id);
+const words={
+  en:{nav:'Workspace navigation',skip:'Skip to workspace',eyebrow:'OPEN SOURCE · DESIGN WORKSPACE',title:'Build a design system. Make it yours.',intro:'Shape your palette, test contrast and generate reusable tokens in one workspace.',reset:'Reset workspace',controls:'System controls',presets:'Presets',studio:'Studio',editorial:'Editorial',mono:'Mono',palette:'Palette',primary:'Primary',accent:'Accent',surface:'Surface',ink:'Ink',scales:'Scales',base:'Base type size',ratio:'Type ratio',spacing:'Spacing unit',direction:'Preview direction',sampleBrand:'FORM / STUDIO',live:'LIVE PREVIEW',previewTitle:'Clarity in every detail.',previewText:'A visual language built from colour, type, rhythm and space.',sampleAction:'Explore the system',previewNote:'Live application of your tokens',ramp:'Colour ramp',rampNote:'Primary → surface · sRGB',contrast:'Contrast checks',pair:'Pair',contrastRatio:'Ratio',contrastNote:'AA and AAA use normal text thresholds (4.5:1 and 7:1). This is not a complete accessibility audit.',pass:'Pass',fail:'Fail',pairs:'AA pairs passed',typeScale:'Typography',spaceScale:'Spacing',fluid:'Fluid CSS size',export:'Export design tokens',json:'Download JSON',css:'Download CSS',copy:'Copy CSS',share:'Share workspace',privacy:'Changes are saved in this browser when available. Shared links contain your settings, not personal data.',shareLabel:'Shareable link',license:'MIT Licence',copied:'Copied to clipboard.',copyFailed:'Clipboard unavailable. You can download the CSS instead.',shared:'Shareable link copied.',shareFailed:'Copy the selected link to share your settings.',downloaded:'Download requested.',invalidHex:'Enter a valid #RGB or #RRGGBB colour.',resetDone:'Workspace reset.',typeSample:'Aa',choose:'Choose colour',hex:'Hex value'},
+  ar:{nav:'التنقل في مساحة العمل',skip:'انتقل إلى مساحة العمل',eyebrow:'مفتوح المصدر · مساحة عمل التصميم',title:'ابنِ نظام تصميم. واجعله نظامك الخاص.',intro:'أنشئ لوحة ألوانك واختبر التباين وصدّر رموز التصميم القابلة لإعادة الاستخدام في مساحة واحدة.',reset:'إعادة الضبط',controls:'إعدادات النظام',presets:'قوالب جاهزة',studio:'استوديو',editorial:'تحريري',mono:'أحادي',palette:'لوحة الألوان',primary:'الأساسي',accent:'التمييز',surface:'الخلفية',ink:'النص',scales:'المقاييس',base:'حجم الخط الأساسي',ratio:'نسبة الخط',spacing:'وحدة المسافات',direction:'اتجاه المعاينة',sampleBrand:'فورم / استوديو',live:'معاينة مباشرة',previewTitle:'وضوح في كل تفصيل.',previewText:'لغة بصرية تتشكل من اللون والخط والإيقاع والمساحات.',sampleAction:'استكشف النظام',previewNote:'تطبيق مباشر لرموز التصميم',ramp:'تدرج الألوان',rampNote:'الأساسي ← الخلفية · sRGB',contrast:'اختبار التباين',pair:'زوج الألوان',contrastRatio:'النسبة',contrastNote:'تعتمد AA وAAA على حدود النص العادي (4.5:1 و7:1). لا يمثل ذلك تدقيقاً شاملاً لإمكانية الوصول.',pass:'ناجح',fail:'غير ناجح',pairs:'أزواج اجتازت AA',typeScale:'مقياس الخطوط',spaceScale:'مقياس المسافات',fluid:'حجم خط مرن CSS',export:'تصدير رموز التصميم',json:'تنزيل JSON',css:'تنزيل CSS',copy:'نسخ CSS',share:'مشاركة مساحة العمل',privacy:'تُحفظ التغييرات في هذا المتصفح عند إتاحة التخزين المحلي. تحتوي روابط المشاركة على الإعدادات لا البيانات الشخصية.',shareLabel:'رابط المشاركة',license:'ترخيص MIT',copied:'تم النسخ إلى الحافظة.',copyFailed:'الحافظة غير متاحة. يمكنك تنزيل CSS بدلاً من ذلك.',shared:'تم نسخ رابط المشاركة.',shareFailed:'انسخ الرابط المحدد لمشاركة إعداداتك.',downloaded:'تم طلب تنزيل الملف.',invalidHex:'أدخل لوناً صحيحاً بصيغة #RGB أو #RRGGBB.',resetDone:'تمت إعادة ضبط مساحة العمل.',typeSample:'أب',choose:'اختر لون',hex:'قيمة اللون'}
+};
+const storageKey='dawa-studio-v1';
+function readSaved(){
+  const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
+  if(shared) return shared;
+  try { return decodeState(localStorage.getItem(storageKey)) || normalise(DEFAULT); }
+  catch { return normalise(DEFAULT); }
+}
+let state=readSaved(), data=derive(state);
+const t=key=>words[state.lang][key]??key;
+function el(tag,cls,text){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function update(patch){
+  state=normalise({...state,...patch});
+  try { localStorage.setItem(storageKey,encodeState(state)); } catch {}
+  // A previously shared URL should not override subsequent local edits on reload.
+  if(location.hash.startsWith('#state='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+  $('share-url').hidden=true;$('share-label').hidden=true;
+  $('status').textContent='';
+  render();
+}
+function setColour(role,value,field){
+  try{
+    const hex=rgbToHex(hexToRgb(value.trim()));
+    if(field)field.setCustomValidity('');
+    update({palette:{...state.palette,[role]:hex}});
+  }catch{
+    if(field){field.setCustomValidity(t('invalidHex'));field.reportValidity();}
+  }
+}
+for(const role of ROLES){
+  const row=el('div','colour-row');
+  const label=el('label','',t(role));label.htmlFor='picker-'+role;label.dataset.i=role;
+  const picker=el('input');picker.type='color';picker.id='picker-'+role;
+  const hex=el('input','hex');hex.type='text';hex.id='hex-'+role;hex.maxLength=7;hex.autocomplete='off';hex.spellcheck=false;
+  picker.addEventListener('input',()=>setColour(role,picker.value));
+  hex.addEventListener('input',()=>hex.setCustomValidity(''));
+  hex.addEventListener('change',()=>setColour(role,hex.value,hex));
+  hex.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();setColour(role,hex.value,hex);}});
+  row.append(label,picker,hex);$('palette').append(row);
+}
+for(const key of ['base','ratio','spacing'])$(key).addEventListener('input',()=>update({[key]:Number($(key).value)}));
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>update({palette:PRESETS[button.dataset.preset]})));
+document.querySelectorAll('input[name=direction]').forEach(input=>input.addEventListener('change',()=>update({direction:input.value})));
+$('language').addEventListener('click',()=>{const lang=state.lang==='en'?'ar':'en';update({lang,direction:lang==='ar'?'rtl':'ltr'});});
+$('reset').addEventListener('click',()=>{update({...DEFAULT,lang:state.lang,direction:state.lang==='ar'?'rtl':'ltr'});$('status').textContent=t('resetDone');});
+function render(){
+  data=derive(state);
+  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(node=>node.textContent=t(node.dataset.i));
+  document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',t(node.dataset.aria)));
+  $('language').textContent=state.lang==='en'?'العربية':'English';$('language').lang=state.lang==='en'?'ar':'en';
+  for(const role of ROLES){
+    const picker=$('picker-'+role),hex=$('hex-'+role);
+    picker.value=state.palette[role];picker.setAttribute('aria-label',t('choose')+' '+t(role));
+    hex.value=state.palette[role];hex.setAttribute('aria-label',t(role)+' — '+t('hex'));hex.setCustomValidity('');
+  }
+  document.querySelectorAll('[data-preset]').forEach(button=>button.setAttribute('aria-pressed',String(ROLES.every(role=>state.palette[role]===PRESETS[button.dataset.preset][role]))));
+  for(const key of ['base','ratio','spacing']){
+    $(key).value=String(state[key]);
+    $(key+'-value').textContent=key==='ratio'?state[key].toFixed(2):state[key]+' px';
+  }
+  document.querySelectorAll('input[name=direction]').forEach(input=>input.checked=input.value===state.direction);
+  const preview=$('preview');preview.dir=state.direction;
+  for(const role of ROLES)preview.style.setProperty('--'+role,state.palette[role]);
+  preview.style.setProperty('--button-ink',contrastRatio(state.palette.primary,'#fff')>=contrastRatio(state.palette.primary,'#000')?'#fff':'#000');
+  preview.style.setProperty('--preview-title','clamp(20px, 4.5vw, '+Math.min(84,data.type.at(-1))+'px)');
+  preview.style.setProperty('--preview-base',state.base+'px');
+  preview.style.setProperty('--space',data.space[5]+'px');$('preview-direction').textContent=state.direction.toUpperCase();
+
+  $('ramp').replaceChildren(...data.ramp.map(hex=>{
+    const swatch=el('div','swatch');const color=el('div','swatch-colour');color.style.backgroundColor=hex;
+    color.setAttribute('aria-hidden','true');swatch.append(color,el('code','',hex));return swatch;
+  }));
+  $('contrast').replaceChildren(...data.matrix.map(pair=>{
+    const row=el('tr'),name=el('td'),dots=el('span','pair-dots');
+    dots.setAttribute('aria-hidden','true');
+    for(const role of [pair.a,pair.b]){const dot=el('span');dot.style.backgroundColor=state.palette[role];dots.append(dot);}
+    name.append(dots,document.createTextNode(t(pair.a)+' / '+t(pair.b)));
+    const ratio=el('td','',pair.ratio.toFixed(2)+':1');ratio.dir='ltr';
+    row.append(name,ratio,el('td',pair.aaNormal?'passes':'fails',t(pair.aaNormal?'pass':'fail')),el('td',pair.aaaNormal?'passes':'fails',t(pair.aaaNormal?'pass':'fail')));return row;
+  }));
+  $('contrast-summary').textContent=data.matrix.filter(pair=>pair.aaNormal).length+'/'+data.matrix.length+' '+t('pairs');
+  $('type-scale').replaceChildren(...data.type.map(size=>{
+    const row=el('div','type-row'),sample=el('span','sample',t('typeSample'));
+    sample.style.fontSize=Math.min(size,72)+'px';row.append(sample,el('span','unit',size+' px'));return row;
+  }));
+  $('fluid-output').textContent=data.fluid;
+  $('space-scale').replaceChildren(...data.space.map(size=>{
+    const row=el('div','space-row'),bar=el('span','space-bar'+(size===0?' zero':''));
+    bar.style.width=(size/data.space.at(-1)*72)+'%';row.append(bar,el('span','unit',size+' px'));return row;
+  }));
+}
+function download(filename,text,type){
+  const url=URL.createObjectURL(new Blob([text+'\n'],{type}));
+  const link=el('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent=t('downloaded');
+}
+$('json').addEventListener('click',()=>download('dawa-tokens.json',data.json,'application/json'));
+$('css').addEventListener('click',()=>download('dawa-tokens.css',data.css,'text/css'));
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(data.css);$('status').textContent=t('copied');}
+  catch{$('status').textContent=t('copyFailed');}
+});
+$('share').addEventListener('click',async()=>{
+  const url=new URL(location.href);url.hash='state='+encodeState(state);
+  const field=$('share-url');field.value=url.href;field.hidden=false;$('share-label').hidden=false;
+  try{await navigator.clipboard.writeText(url.href);$('status').textContent=t('shared');}
+  catch{field.focus();field.select();$('status').textContent=t('shareFailed');}
+});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#state=')){state=readSaved();render();}});
+render();
