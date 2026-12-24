@@ -41,3 +41,21 @@ test('static build contains only intended public assets, with module paths intac
     assert.equal(await readFile(join(target,'.nojekyll'),'utf8'),'');
   }finally{await rm(target,{recursive:true,force:true});}
 });
+
+test('grid and artboard tools compute precise output and maintain valid geometry',async()=>{
+  const {normaliseLayout,deriveLayout,DEFAULT_LAYOUT}=await import('../playground/layout.js');
+  assert.deepEqual(normaliseLayout(null),DEFAULT_LAYOUT);
+  const good=deriveLayout({width:1200,columns:8,margin:80,gutter:24,outputWidth:1920,aspect:'16:9'});
+  assert.equal(good.contentWidth,1040);assert.equal(good.columnWidth,109);assert.equal(good.outputHeight,1080);
+  assert.match(good.css,/repeat\(8, minmax\(0, 1fr\)\)/);
+  assert.match(good.css,/width: 1200px;/);
+  assert.match(deriveLayout({...good.settings,width:1440}).css,/width: 1440px;/);
+  const narrow=deriveLayout({width:320,columns:24,margin:160,gutter:64,aspect:'invalid'});
+  assert.ok(narrow.columnWidth>=1);assert.equal(narrow.settings.aspect,'4:5');
+  assert.equal(deriveLayout({columns:1,gutter:64}).settings.gutter,0);
+  const d=derive({...DEFAULT,layout:good.settings});
+  assert.equal(JSON.parse(d.json).layout.grid.columns,8);
+  assert.equal(JSON.parse(d.json).layout.canvas.height,'1080px');
+  assert.deepEqual(decodeState(encodeState(d.state)).layout,good.settings);
+  assert.deepEqual(decodeState(encodeURIComponent(JSON.stringify({v:1,base:20}))).layout,DEFAULT_LAYOUT);
+});

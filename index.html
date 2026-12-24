@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="A free, open-source workspace for creating palettes, checking contrast and exporting design tokens.">
   <meta name="color-scheme" content="light">
+  <meta name="author" content="Mohamed Dawa">
+  <link rel="canonical" href="https://mohameddawa.github.io/dawa-design-engine/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DAWA STUDIO">
+  <meta property="og:title" content="DAWA Design Engine — The Designer's Daily Workspace">
+  <meta property="og:description" content="A free, open-source creative workspace for designers, built by DAWA STUDIO.">
+  <meta property="og:url" content="https://mohameddawa.github.io/dawa-design-engine/">
+  <meta property="og:image" content="https://mohameddawa.github.io/dawa-design-engine/playground/assets/dawa-studio-lockup.webp">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="1318">
+  <meta property="og:image:alt" content="DAWA STUDIO — Creative Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="./playground/assets/dawa-studio-mark.webp">
   <title>DAWA Design Engine — Studio</title>
   <link rel="stylesheet" href="./playground/styles.css">
   <script type="module" src="./playground/app.js"></script>
@@ -12,7 +25,7 @@
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to workspace</a>
 <header class="topbar">
-  <a class="brand" href="./" aria-label="DAWA Design Engine"><span class="mark" aria-hidden="true">D.</span><span>DAWA<span class="brand-sub">DESIGN ENGINE</span></span></a>
+  <a class="brand" href="./" aria-label="DAWA Design Engine"><img class="brand-mark" src="./playground/assets/dawa-studio-mark.webp" width="656" height="658" alt=""><span>DAWA<span class="brand-sub">DESIGN ENGINE</span></span></a>
   <nav aria-label="Workspace" data-aria="nav">
     <a href="https://github.com/mohameddawa/dawa-design-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button type="button" id="language" lang="ar">العربية</button>
@@ -70,6 +83,34 @@
         <section class="panel" aria-labelledby="type-title"><h2 id="type-title" data-i="typeScale">Typography</h2><div id="type-scale" class="type-scale"></div><p class="small" data-i="fluid">Fluid CSS size</p><code id="fluid-output" dir="ltr"></code></section>
         <section class="panel" aria-labelledby="space-title"><h2 id="space-title" data-i="spaceScale">Spacing</h2><div id="space-scale" class="space-scale"></div></section>
       </div>
+      <section class="panel" aria-labelledby="grid-title">
+        <div class="section-head"><h2 id="grid-title" data-i="gridTitle">Layout grid builder</h2><span class="small" data-i="gridNote">Equal-width columns · px</span></div>
+        <div class="layout-fields">
+          <label for="grid-width"><span data-i="gridWidth">Artboard width</span><input id="grid-width" type="number" min="320" max="2560" step="1" dir="ltr"></label>
+          <label for="grid-columns"><span data-i="gridColumns">Columns</span><input id="grid-columns" type="number" min="1" max="24" step="1" dir="ltr"></label>
+          <label for="grid-margin"><span data-i="gridMargin">Margin</span><input id="grid-margin" type="number" min="0" max="160" step="1" dir="ltr"></label>
+          <label for="grid-gutter"><span data-i="gridGutter">Gutter</span><input id="grid-gutter" type="number" min="0" max="64" step="1" dir="ltr"></label>
+        </div>
+        <div id="grid-preview" class="grid-preview" aria-hidden="true"></div>
+        <div class="layout-metrics"><div><span data-i="columnWidth">Column width</span><strong id="grid-column-width" dir="ltr"></strong></div><div><span data-i="contentWidth">Content width</span><strong id="grid-content-width" dir="ltr"></strong></div></div>
+        <p class="small" id="grid-limit-note" data-i="gridLimit">Margins and gutters are limited to keep every column usable.</p>
+        <div class="actions"><button type="button" id="copy-grid" data-i="copyGrid">Copy grid CSS</button></div>
+      </section>
+      <section class="panel" aria-labelledby="canvas-title">
+        <div class="section-head"><h2 id="canvas-title" data-i="canvasTitle">Artboard size calculator</h2><span class="small" data-i="canvasNote">Pixel dimensions</span></div>
+        <div class="canvas-layout">
+          <div>
+            <div class="layout-fields canvas-fields">
+              <label for="canvas-aspect"><span data-i="aspect">Aspect ratio</span><select id="canvas-aspect" dir="ltr"><option>1:1</option><option>4:5</option><option>9:16</option><option>16:9</option><option>3:2</option><option>2:1</option></select></label>
+              <label for="canvas-width"><span data-i="canvasWidth">Width (px)</span><input id="canvas-width" type="number" min="100" max="7680" step="1" dir="ltr"></label>
+            </div>
+            <div class="layout-metrics"><div><span data-i="canvasSize">Output dimensions</span><strong id="canvas-size" dir="ltr"></strong></div></div>
+            <p class="small" data-i="rounding">Height is rounded to the nearest pixel.</p>
+            <div class="actions"><button type="button" id="copy-dimensions" data-i="copyDimensions">Copy dimensions</button></div>
+          </div>
+          <div class="canvas-preview" aria-hidden="true"><div id="canvas-shape"></div></div>
+        </div>
+      </section>
       <section class="panel export" aria-labelledby="export-title">
         <h2 id="export-title" data-i="export">Export design tokens</h2>
         <div class="actions">
@@ -85,6 +126,20 @@
     </div>
   </div>
 </main>
-<footer><span>DAWA Design Engine · Studio Preview</span><a href="https://github.com/mohameddawa/dawa-design-engine/blob/main/LICENSE" data-i="license">MIT Licence</a></footer>
+<footer class="brand-footer">
+  <div class="footer-identity">
+    <a href="https://dawastudio.com" target="_blank" rel="noopener noreferrer" class="footer-lockup"><img src="./playground/assets/dawa-studio-lockup.webp" width="2048" height="1318" alt="DAWA STUDIO — Creative Intelligence"></a>
+    <div><strong data-i="byStudio">A project by DAWA STUDIO</strong><p data-i="founder">Created by Mohamed Dawa.</p><p data-i="freeCore">A free, open-source creative workspace for designers.</p></div>
+  </div>
+  <div class="footer-links">
+    <a id="studio-site" href="https://dawastudio.com" target="_blank" rel="noopener noreferrer" data-i="studioSite">Studio website</a>
+    <a id="founder-portfolio" href="https://www.behance.net/mohameddawa" target="_blank" rel="noopener noreferrer" data-i="portfolio">Design portfolio</a>
+    <a href="https://github.com/mohameddawa/dawa-design-engine/blob/main/LICENSE" data-i="license">MIT Licence</a>
+    <button type="button" id="share-studio" data-i="shareStudio">Share Studio</button>
+    <label for="studio-share-url" id="studio-share-label" hidden data-i="studioShareLink">Studio link</label>
+    <input type="url" id="studio-share-url" readonly hidden dir="ltr">
+    <span id="studio-share-status" role="status"></span>
+  </div>
+</footer>
 </body>
 </html>

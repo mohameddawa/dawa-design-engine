@@ -1,12 +1,14 @@
 # DAWA Design Engine
 
-Dependency-free JavaScript utilities for design systems, brand workflows and multilingual interfaces. Maintained by Mohamed Dawa, with AI-assisted development.
+Dependency-free JavaScript utilities for design systems, brand workflows and multilingual interfaces. Created and maintained by [Mohamed Dawa](https://www.behance.net/mohameddawa) of [DAWA STUDIO](https://dawastudio.com), with AI-assisted development.
 
 [Package on npm](https://www.npmjs.com/package/dawa-design-engine) · [API reference](docs/API.md) · [Roadmap](ROADMAP.md)
 
 ## Interactive Studio
 
-The bilingual browser playground is available in the source tree and prepared for GitHub Pages deployment. It supports live palettes, contrast, type and spacing scales, RTL preview, CSS/JSON export, local persistence and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
+[DAWA STUDIO — Creative Intelligence](https://dawastudio.com) · [Creator portfolio](https://www.behance.net/mohameddawa) · [Brand asset guidance](BRAND_ASSETS.md)
+
+[Open DAWA Design Engine Studio](https://mohameddawa.github.io/dawa-design-engine/) — the free bilingual browser workspace. It supports live palettes, contrast, type and spacing scales, RTL preview, layout grids, artboard sizing, CSS/JSON export, local persistence and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
 
 ## Installation
 

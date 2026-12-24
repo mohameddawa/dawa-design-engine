@@ -2,6 +2,12 @@
 
 ## Unreleased — Studio preview
 
+- Integrate original DAWA STUDIO logo assets, creator website/portfolio links, favicon, public social-sharing metadata and a separate Studio sharing control.
+- Ensure copied layout-grid CSS includes the selected artboard width.
+
+- Add an interactive column grid builder and artboard aspect-ratio calculator with pixel outputs, CSS copy, persistent settings and token exports.
+- Publish the free Studio preview with GitHub Pages and link it from project documentation.
+
 - Add a browser-native interactive design workspace with English and Arabic interfaces, live palette and contrast checks, type and spacing scales, RTL/LTR preview, and CSS/JSON exports.
 - Add local state persistence, versioned settings share links and responsive layouts.
 - Add unit and Chromium smoke tests, isolated static build and GitHub Pages deployment workflow.
