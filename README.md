@@ -4,6 +4,10 @@ Dependency-free JavaScript utilities for design systems, brand workflows and mul
 
 [Package on npm](https://www.npmjs.com/package/dawa-design-engine) · [API reference](docs/API.md) · [Roadmap](ROADMAP.md)
 
+## Interactive Studio
+
+The bilingual browser playground is available in the source tree and prepared for GitHub Pages deployment. It supports live palettes, contrast, type and spacing scales, RTL preview, CSS/JSON export, local persistence and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
+
 ## Installation
 
 Requires Node.js 20+ and ESM.

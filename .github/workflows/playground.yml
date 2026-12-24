@@ -1,0 +1,34 @@
+name: Playground verification
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm test
+      - run: node scripts/build-playground.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node verification/playground-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playground-previews
+          path: |
+            playground-preview.png
+            playground-mobile.png
+          if-no-files-found: ignore
+          retention-days: 7
