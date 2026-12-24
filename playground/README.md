@@ -4,6 +4,8 @@ A free bilingual browser-native workspace by [DAWA STUDIO](https://dawastudio.co
 
 ## Features
 
+- Brand guidelines generator: enter a project name, tagline and creative direction; the board updates with your palette, type, spacing, layout and contrast checks. Download a standalone HTML document and use your browser's print / Save as PDF dialog. The brief is stored separately in the current browser, never encoded in shared workspace links or token exports. Use Clear brief to remove it. The exported board credits DAWA Design Engine; it does not imply the sample brand belongs to DAWA STUDIO.
+
 - Four editable semantic colours, three presets, seven-step sRGB ramp and a live sample.
 - Six pairwise WCAG text contrast checks for AA/AAA normal text.
 - Type and spacing scales, fluid CSS preview, independent LTR/RTL preview and English/Arabic interface.
@@ -21,4 +23,4 @@ In the repository's Settings → Pages, choose GitHub Actions as the publishing 
 
 ## Next milestones
 
-Cross-browser and keyboard journey checks, project collections, import/export round trips, visual identity and handoff workflows, asset preflight, richer accessibility guidance, printable brand guideline templates and Figma token interoperability. Add capabilities against published acceptance criteria, verify them in CI, and record changes before publishing a new tagged version.
+Cross-browser and keyboard journey checks, project collections, import/export round trips, visual identity and handoff workflows, asset preflight, richer accessibility guidance, expanded brand guideline templates and Figma token interoperability. Add capabilities against published acceptance criteria, verify them in CI, and record changes before publishing a new tagged version.

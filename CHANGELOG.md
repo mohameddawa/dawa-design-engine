@@ -2,6 +2,8 @@
 
 ## Unreleased — Studio preview
 
+- Add a bilingual live brand foundations generator with local-only project brief, palette, typography, spacing, layout and contrast summary. Download self-contained HTML for presentation and browser print/PDF; keep brief text out of token and share-link exports.
+
 - Integrate original DAWA STUDIO logo assets, creator website/portfolio links, favicon, public social-sharing metadata and a separate Studio sharing control.
 - Ensure copied layout-grid CSS includes the selected artboard width.
 

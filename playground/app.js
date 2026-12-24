@@ -1,5 +1,6 @@
 import { contrastRatio, hexToRgb, rgbToHex } from '../src/index.js';
 import { DEFAULT, PRESETS, ROLES, normalise, encodeState, decodeState, derive } from './model.js';
+import { BRIEF_KEY, DEFAULT_BRIEF, normaliseBrief, createBrandBoard, exportBrandBoard, BRAND_BOARD_CSS } from './brand.js';
 
 const $ = (id) => document.getElementById(id);
 const words={
@@ -10,6 +11,8 @@ Object.assign(words.en,{gridTitle:'Layout grid builder',gridNote:'Equal-width co
 Object.assign(words.ar,{gridTitle:'منشئ شبكات التصميم',gridNote:'أعمدة متساوية العرض · px',gridWidth:'عرض لوحة التصميم',gridColumns:'الأعمدة',gridMargin:'الهامش',gridGutter:'الفراغ بين الأعمدة',columnWidth:'عرض العمود',contentWidth:'عرض المحتوى',gridLimit:'تُضبط الهوامش والفراغات للحفاظ على عرض مناسب لكل عمود.',copyGrid:'نسخ CSS للشبكة',canvasTitle:'حاسبة أبعاد التصميم',canvasNote:'الأبعاد بالبكسل',aspect:'نسبة الأبعاد',canvasWidth:'العرض (px)',canvasSize:'الأبعاد الناتجة',rounding:'يُقرّب الارتفاع إلى أقرب بكسل.',copyDimensions:'نسخ الأبعاد',layoutCopied:'تم النسخ إلى الحافظة.',layoutCopyFailed:'الحافظة غير متاحة. تتضمن ملفات رموز التصميم قيم الشبكة والأبعاد.'});
 Object.assign(words.en,{byStudio:'A project by DAWA STUDIO',founder:'Created by Mohamed Dawa.',freeCore:'A free, open-source creative workspace for designers.',studioSite:'Studio website',portfolio:'Design portfolio',shareStudio:'Share Studio',studioShareLink:'Studio link',studioCopied:'Studio link copied.',studioCopyFallback:'Copy the selected link to share the Studio.'});
 Object.assign(words.ar,{byStudio:'مشروع من DAWA STUDIO',founder:'من إبداع محمد ضوهـ.',freeCore:'مساحة إبداعية مجانية ومفتوحة المصدر للمصممين.',studioSite:'موقع الاستوديو',portfolio:'معرض الأعمال',shareStudio:'شارك المنصة',studioShareLink:'رابط المنصة',studioCopied:'تم نسخ رابط المنصة.',studioCopyFallback:'انسخ الرابط المحدد لمشاركة المنصة.'});
+Object.assign(words.en,{jumpBrand:'Create a brand board ↓',brandTitle:'Brand guidelines generator',brandLocal:'Local to this browser',brandIntro:'Turn your live design system into a client-ready brand foundations document.',briefName:'Brand / project name',briefTagline:'Tagline',briefDescription:'Brand direction / concept',downloadBrand:'Download brand board (HTML)',clearBrief:'Clear brief',brandPrivacy:'Open the downloaded HTML to print or save as PDF. Brief text stays in this browser and is included in the downloaded document, not workspace share links or tokens.',brandDownload:'Brand board download requested.',briefCleared:'Brand brief cleared.'});
+Object.assign(words.ar,{jumpBrand:'أنشئ لوحة هوية ↓',brandTitle:'منشئ دليل الهوية البصرية',brandLocal:'محلي في هذا المتصفح',brandIntro:'حوّل نظام التصميم المباشر إلى مستند لأسس الهوية لتقديمه للعميل.',briefName:'اسم العلامة / المشروع',briefTagline:'العبارة التعريفية',briefDescription:'التوجه الإبداعي / فكرة الهوية',downloadBrand:'تنزيل لوحة الهوية (HTML)',clearBrief:'مسح الموجز',brandPrivacy:'افتح ملف HTML الذي نزّلته لطباعته أو حفظه PDF. يبقى نص الموجز في المتصفح ويظهر في المستند المُنزّل فقط، وليس في روابط المشاركة أو رموز التصميم.',brandDownload:'تم طلب تنزيل لوحة الهوية.',briefCleared:'تم مسح موجز الهوية.'});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -88,6 +91,23 @@ function renderLayout(){
   shape.style.height='auto';
   shape.style.aspectRatio=settings.aspect.replace(':',' / ');
 }
+function readBrief(){
+  try{return normaliseBrief(JSON.parse(localStorage.getItem(BRIEF_KEY)));}catch{return normaliseBrief(DEFAULT_BRIEF);}
+}
+let brief=readBrief();
+const briefFields={name:'brief-name',tagline:'brief-tagline',description:'brief-description'};
+const brandStyles=el('style');brandStyles.textContent=BRAND_BOARD_CSS;document.head.append(brandStyles);
+function saveBrief(){try{localStorage.setItem(BRIEF_KEY,JSON.stringify(brief));}catch{}}
+function renderBrand(){ $('brand-board').innerHTML=createBrandBoard(state,brief).html; }
+for(const [key,id] of Object.entries(briefFields)){
+  $(id).value=brief[key];
+  $(id).addEventListener('input',()=>{brief=normaliseBrief({...brief,[key]:$(id).value});saveBrief();$('brand-status').textContent='';renderBrand();});
+}
+$('clear-brief').addEventListener('click',()=>{brief=normaliseBrief(DEFAULT_BRIEF);saveBrief();for(const id of Object.values(briefFields))$(id).value='';renderBrand();$('brand-status').textContent=t('briefCleared');});
+$('download-brand').addEventListener('click',()=>{
+  download('dawa-brand-guidelines.html',exportBrandBoard(state,brief),'text/html;charset=utf-8','brand-status');
+  $('brand-status').textContent=t('brandDownload');
+});
 function render(){
   data=derive(state);
   document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
@@ -131,15 +151,16 @@ function render(){
   }));
   $('fluid-output').textContent=data.fluid;
   renderLayout();
+  renderBrand();
   $('space-scale').replaceChildren(...data.space.map(size=>{
     const row=el('div','space-row'),bar=el('span','space-bar'+(size===0?' zero':''));
     bar.style.width=(size/data.space.at(-1)*72)+'%';row.append(bar,el('span','unit',size+' px'));return row;
   }));
 }
-function download(filename,text,type){
+function download(filename,text,type,statusId='status'){
   const url=URL.createObjectURL(new Blob([text+'\n'],{type}));
   const link=el('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent=t('downloaded');
+  setTimeout(()=>URL.revokeObjectURL(url),1000);$(statusId).textContent=t('downloaded');
 }
 $('json').addEventListener('click',()=>download('dawa-tokens.json',data.json,'application/json'));
 $('css').addEventListener('click',()=>download('dawa-tokens.css',data.css,'text/css'));
