@@ -35,7 +35,7 @@
   <div class="intro">
     <div><p class="eyebrow" data-i="eyebrow">OPEN SOURCE · DESIGN WORKSPACE</p>
     <h1 data-i="title">Build a design system.<br>Make it yours.</h1>
-    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p><a class="tool-jump" href="#brand-guidelines" data-i="jumpBrand">Create a brand board ↓</a></div>
+    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p><a class="tool-jump" href="#artboard-export" data-i="jumpArtboard">Create an artboard ↓</a> <a class="tool-jump" href="#brand-guidelines" data-i="jumpBrand">Create a brand board ↓</a></div>
     <button type="button" id="reset" class="quiet" data-i="reset">Reset workspace</button>
   </div>
   <noscript>This playground requires JavaScript to calculate and export your design tokens.</noscript>
@@ -108,8 +108,9 @@
         <p class="small" id="grid-limit-note" data-i="gridLimit">Margins and gutters are limited to keep every column usable.</p>
         <div class="actions"><button type="button" id="copy-grid" data-i="copyGrid">Copy grid CSS</button></div>
       </section>
-      <section class="panel" aria-labelledby="canvas-title">
-        <div class="section-head"><h2 id="canvas-title" data-i="canvasTitle">Artboard size calculator</h2><span class="small" data-i="canvasNote">Pixel dimensions</span></div>
+      <section class="panel artboard-workbench" id="artboard-export" aria-labelledby="canvas-title">
+        <div class="section-head"><h2 id="canvas-title" data-i="canvasTitle">Artboard &amp; export lab</h2><span class="small" data-i="canvasNote">Pixel dimensions</span></div>
+        <label class="export-preset" for="artboard-preset"><span data-i="exportPreset">Size preset</span><select id="artboard-preset"><option value="custom" data-i="customSize">Custom aspect and width</option><option value="square" data-i="squareSize">Square · 1080 × 1080</option><option value="portrait" data-i="portraitSize">Portrait · 1080 × 1350</option><option value="story" data-i="storySize">Story · 1080 × 1920</option><option value="landscape" data-i="landscapeSize">Landscape · 1920 × 1080</option></select></label>
         <div class="canvas-layout">
           <div>
             <div class="layout-fields canvas-fields">
@@ -122,6 +123,17 @@
           </div>
           <div class="canvas-preview" aria-hidden="true"><div id="canvas-shape"></div></div>
         </div>
+        <h3 data-i="artboardCard">Palette card</h3>
+        <p class="small" data-i="artboardIntro">Create a shareable palette card from your live colours. Choose its size above, then customise the text and download the artwork.</p>
+        <div class="artboard-fields">
+          <label for="artboard-title"><span data-i="artboardTitle">Short title</span><input id="artboard-title" maxlength="70" dir="auto" autocomplete="off"></label>
+          <label for="artboard-caption"><span data-i="artboardCaption">Short caption</span><input id="artboard-caption" maxlength="100" dir="auto" autocomplete="off"></label>
+          <label for="artboard-format"><span data-i="artboardFormat">File format</span><select id="artboard-format"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+        </div>
+        <div class="artboard-preview"><canvas id="artboard-preview" role="img" data-aria="artboardPreview" aria-label="Palette card preview"></canvas></div>
+        <p class="small" data-i="artboardPrivacy">Text is temporary and stays in this browser. Exported files are opaque RGB images, not print-ready files. Limits: 8,192 pixels per side and 16 megapixels.</p>
+        <div class="actions"><button type="button" id="artboard-download" class="primary" data-i="artboardDownload">Download artwork</button></div>
+        <p id="artboard-status" class="status" role="status"></p>
       </section>
       <section class="panel brand-workbench" id="brand-guidelines" aria-labelledby="brand-title">
         <div class="section-head"><h2 id="brand-title" data-i="brandTitle">Brand guidelines generator</h2><span class="small" data-i="brandLocal">Local to this browser</span></div>
