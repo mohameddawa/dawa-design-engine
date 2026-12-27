@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DEFAULT, PRESETS, normalise, derive, encodeState, decodeState } from '../playground/model.js';
-import { assets, buildPlayground } from '../scripts/build-playground.mjs';
+import { assets, buildPlayground, playgroundRevision, versionedAssets } from '../scripts/build-playground.mjs';
 
 test('normalises default and untrusted settings without mutating presets',()=>{
   assert.deepEqual(normalise(null),DEFAULT);
@@ -36,7 +36,14 @@ test('static build contains only intended public assets, with module paths intac
   try{
     await buildPlayground(target);
     for(const file of assets)assert.ok((await readFile(join(target,file))).length>0);
-    assert.match(await readFile(join(target,'index.html'),'utf8'),/\.\/playground\/app\.js/);
+    const revision=await playgroundRevision();
+    const html=await readFile(join(target,'index.html'),'utf8');
+    assert.match(revision,/^revision-[a-f0-9]{16}$/);
+    assert.ok(html.includes('./'+revision+'/playground/app.js'));
+    assert.ok(html.includes('./'+revision+'/playground/styles.css'));
+    for(const file of versionedAssets){
+      assert.deepEqual(await readFile(join(target,revision,file)),await readFile(join(target,file)));
+    }
     assert.match(await readFile(join(target,'playground/model.js'),'utf8'),/\.\.\/src\/index\.js/);
     assert.equal(await readFile(join(target,'.nojekyll'),'utf8'),'');
   }finally{await rm(target,{recursive:true,force:true});}

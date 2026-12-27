@@ -21,7 +21,7 @@ Tokens use the engine's restricted nested format, not full DTCG. Fluid sizing is
 
 ## Build and publish
 
-The static build copies only the HTML, CSS, JavaScript, engine and MIT licence to dist. Run the Playground verification workflow on each pull request. It builds, runs the unit suite and exercises the actual browser using Chromium, including persistence, Arabic/RTL, downloads, share links and mobile layout. Playwright is a pinned CI-only dependency, not a runtime dependency.
+The static build copies only the HTML, CSS, JavaScript, engine, approved brand assets and MIT licence to dist. Content-versioned module and stylesheet paths keep deployed HTML and its dependencies on the same revision, while preserving relative imports. Run the Playground verification workflow on each pull request. It builds, runs the unit suite and exercises the actual browser using Chromium, including persistence, Arabic/RTL, downloads, share links and mobile layout. Playwright is a pinned CI-only dependency, not a runtime dependency.
 
 In the repository's Settings → Pages, choose GitHub Actions as the publishing source once. The Deploy design playground workflow then publishes the tested static files from main; it can also be dispatched manually. The public Studio preview is published at https://mohameddawa.github.io/dawa-design-engine/. Subsequent changes deploy after merge.
 
