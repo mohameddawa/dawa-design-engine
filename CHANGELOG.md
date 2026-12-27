@@ -2,6 +2,8 @@
 
 ## Unreleased — Studio preview
 
+- Artboard & export lab: choose square, portrait, story or landscape dimensions, customise an original palette card with live colours and short text, and export exact-size PNG or JPEG locally. Bound raster exports to 8,192 pixels per side and 16 megapixels; keep temporary artwork text out of saved state and shared links.
+
 - Add a bilingual local project library with named snapshots of design settings and brand briefs, explicit restore and removal, and versioned JSON backups. Reject malformed, oversized, duplicate or unsupported imports without overwriting existing projects. Keep snapshots out of share links and token exports.
 
 - Add a bilingual live brand foundations generator with local-only project brief, palette, typography, spacing, layout and contrast summary. Download self-contained HTML for presentation and browser print/PDF; keep brief text out of token and share-link exports.

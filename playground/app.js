@@ -2,6 +2,8 @@ import { contrastRatio, hexToRgb, rgbToHex } from '../src/index.js';
 import { DEFAULT, PRESETS, ROLES, normalise, encodeState, decodeState, derive } from './model.js';
 import { BRIEF_KEY, DEFAULT_BRIEF, normaliseBrief, createBrandBoard, exportBrandBoard, BRAND_BOARD_CSS } from './brand.js';
 
+import { EXPORT_PRESETS, canExport, exportFileName, paintArtboard } from './artboard.js';
+
 import { PROJECTS_KEY, MAX_BACKUP_BYTES, createProject, encodeProject, decodeProject, readProjects, addProject, removeProject } from './projects.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,6 +19,8 @@ Object.assign(words.en,{jumpBrand:'Create a brand board ↓',brandTitle:'Brand g
 Object.assign(words.ar,{jumpBrand:'أنشئ لوحة هوية ↓',brandTitle:'منشئ دليل الهوية البصرية',brandLocal:'محلي في هذا المتصفح',brandIntro:'حوّل نظام التصميم المباشر إلى مستند لأسس الهوية لتقديمه للعميل.',briefName:'اسم العلامة / المشروع',briefTagline:'العبارة التعريفية',briefDescription:'التوجه الإبداعي / فكرة الهوية',downloadBrand:'تنزيل لوحة الهوية (HTML)',clearBrief:'مسح الموجز',brandPrivacy:'افتح ملف HTML الذي نزّلته لطباعته أو حفظه PDF. يبقى نص الموجز في المتصفح ويظهر في المستند المُنزّل فقط، وليس في روابط المشاركة أو رموز التصميم.',brandDownload:'تم طلب تنزيل لوحة الهوية.',briefCleared:'تم مسح موجز الهوية.'});
 Object.assign(words.en,{projectsTitle:'Project library',projectsLocal:'Saved in this browser',projectsIntro:'Save a named snapshot of your settings and brand brief. Loading replaces the current workspace; saved snapshots stay unchanged.',projectName:'Snapshot name',projectSelect:'Saved snapshots',projectSave:'Save snapshot',projectLoad:'Load selected',projectExport:'Export selected JSON',projectRemove:'Remove selected',projectImport:'Import snapshot JSON',projectPrivacy:'Backups contain your brand brief and settings. Keep confidential files private. Import adds a snapshot without opening or overwriting existing work.',projectEmpty:'No saved snapshots',projectChoose:'Choose a snapshot',projectSaved:'Snapshot saved.',projectImported:'Snapshot imported. Select Load to open it.',projectLoaded:'Snapshot loaded.',projectLoadedUnsaved:'Snapshot loaded, but current workspace persistence is unavailable.',projectRemoved:'Snapshot removed.',projectNameError:'Enter a name of 1–80 characters.',projectDuplicate:'That name already exists. Choose a different name.',projectLimit:'The library is full (20 snapshots). Export a backup before removing a snapshot.',projectInvalid:'Invalid or unsupported project file. Nothing was imported.',projectStorage:'Project library unavailable. Existing saved data has not been overwritten.',projectLoadConfirm:'Replace the current workspace and brand brief? Save a snapshot first if needed.',projectRemoveConfirm:'Remove the selected snapshot from this browser? Export a backup first if needed.'});
 Object.assign(words.ar,{projectsTitle:'مكتبة المشروعات',projectsLocal:'محفوظة في هذا المتصفح',projectsIntro:'احفظ نسخة باسم من إعداداتك وموجز الهوية. يحل التحميل محل مساحة العمل الحالية ولا يغيّر النسخ المحفوظة.',projectName:'اسم النسخة',projectSelect:'النسخ المحفوظة',projectSave:'حفظ نسخة',projectLoad:'تحميل المحددة',projectExport:'تصدير المحددة JSON',projectRemove:'إزالة المحددة',projectImport:'استيراد نسخة JSON',projectPrivacy:'تتضمن النسخ الاحتياطية موجز الهوية والإعدادات. احتفظ بالملفات السرية خاصة. يضيف الاستيراد نسخة دون فتح العمل الحالي أو الكتابة فوق النسخ الأخرى.',projectEmpty:'لا توجد نسخ محفوظة',projectChoose:'اختر نسخة',projectSaved:'تم حفظ النسخة.',projectImported:'تم استيراد النسخة. اختر تحميل لفتحها.',projectLoaded:'تم تحميل النسخة.',projectLoadedUnsaved:'تم التحميل، لكن حفظ مساحة العمل الحالية غير متاح.',projectRemoved:'تمت إزالة النسخة.',projectNameError:'أدخل اسماً من ١ إلى ٨٠ حرفاً.',projectDuplicate:'هذا الاسم موجود بالفعل. اختر اسماً آخر.',projectLimit:'المكتبة ممتلئة (٢٠ نسخة). صدّر نسخة احتياطية قبل إزالة أي نسخة.',projectInvalid:'ملف مشروع غير صالح أو غير مدعوم. لم يتم الاستيراد.',projectStorage:'مكتبة المشروعات غير متاحة. لم تتم الكتابة فوق البيانات المحفوظة.',projectLoadConfirm:'استبدال مساحة العمل الحالية وموجز الهوية؟ احفظ نسخة أولاً عند الحاجة.',projectRemoveConfirm:'إزالة النسخة المحددة من هذا المتصفح؟ صدّر نسخة احتياطية أولاً عند الحاجة.'});
+Object.assign(words.en,{"canvasTitle":"Artboard & export lab","jumpArtboard":"Create an artboard ↓","exportPreset":"Size preset","customSize":"Custom aspect and width","squareSize":"Square · 1080 × 1080","portraitSize":"Portrait · 1080 × 1350","storySize":"Story · 1080 × 1920","landscapeSize":"Landscape · 1920 × 1080","artboardCard":"Palette card","artboardIntro":"Create a shareable palette card from your live colours. Choose its size above, then customise the text and download the artwork.","artboardTitle":"Short title","artboardCaption":"Short caption","artboardFormat":"File format","artboardPreview":"Palette card preview","artboardDefaultTitle":"Your colour system","artboardDefaultCaption":"A palette built for consistency.","artboardPrivacy":"Text is temporary and stays in this browser. Exported files are opaque RGB images, not print-ready files. Limits: 8,192 pixels per side and 16 megapixels.","artboardDownload":"Download artwork","artboardTooLarge":"Choose smaller dimensions to export this artwork.","artboardError":"The browser could not create this image. Try a smaller size or PNG.","artboardDone":"Artwork download requested."});
+Object.assign(words.ar,{"canvasTitle":"لوحة التصميم والتصدير","jumpArtboard":"أنشئ لوحة تصميم ↓","exportPreset":"مقاس جاهز","customSize":"نسبة وعرض مخصصان","squareSize":"مربع · 1080 × 1080","portraitSize":"طولي · 1080 × 1350","storySize":"قصة · 1080 × 1920","landscapeSize":"عرضي · 1920 × 1080","artboardCard":"بطاقة لوحة الألوان","artboardIntro":"أنشئ بطاقة ألوان قابلة للمشاركة من ألوانك الحالية. اختر المقاس ثم خصص النص ونزّل التصميم.","artboardTitle":"عنوان قصير","artboardCaption":"وصف قصير","artboardFormat":"صيغة الملف","artboardPreview":"معاينة بطاقة الألوان","artboardDefaultTitle":"نظام ألوانك","artboardDefaultCaption":"لوحة ألوان لهوية متناسقة.","artboardPrivacy":"النص مؤقت ويبقى في المتصفح. المخرجات صور RGB غير شفافة وليست ملفات جاهزة للطباعة. الحد الأقصى: 8192 بكسل لكل ضلع و16 ميجابكسل.","artboardDownload":"تنزيل التصميم","artboardTooLarge":"اختر أبعاداً أصغر لتصدير التصميم.","artboardError":"تعذر إنشاء الصورة في المتصفح. جرّب مقاساً أصغر أو PNG.","artboardDone":"تم طلب تنزيل التصميم."});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -79,6 +83,53 @@ async function copyLayout(text){
 }
 $('copy-grid').addEventListener('click',()=>copyLayout(data.layout.css));
 $('copy-dimensions').addEventListener('click',()=>copyLayout(data.layout.settings.outputWidth+' × '+data.layout.outputHeight+' px'));
+const artboardOptions=()=>({
+  palette:state.palette,title:$('artboard-title').value||t('artboardDefaultTitle'),
+  caption:$('artboard-caption').value||t('artboardDefaultCaption'),direction:state.direction,
+  roles:Object.fromEntries(ROLES.map(role=>[role,t(role)]))
+});
+let artboardBusy=false;
+function renderArtboard(){
+  const {settings,outputHeight}=data.layout,w=settings.outputWidth;
+  const preset=Object.entries(EXPORT_PRESETS).find(([,p])=>p.outputWidth===w&&p.aspect===settings.aspect);
+  $('artboard-preset').value=preset?.[0]||'custom';
+  $('artboard-title').placeholder=t('artboardDefaultTitle');$('artboard-caption').placeholder=t('artboardDefaultCaption');
+  const canvas=$('artboard-preview'), status=$('artboard-status');
+  const valid=canExport(w,outputHeight);
+  $('artboard-download').disabled=!valid||artboardBusy;
+  canvas.hidden=!valid;
+  if(!valid){status.textContent=t('artboardTooLarge');return;}
+  status.textContent='';
+  try{paintArtboard(canvas,w,outputHeight,artboardOptions(),true);}
+  catch{canvas.hidden=true;$('artboard-download').disabled=true;status.textContent=t('artboardError');}
+}
+$('artboard-preset').addEventListener('change',()=>{
+  const preset=EXPORT_PRESETS[$('artboard-preset').value];
+  if(preset)update({layout:{...state.layout,...preset}});
+});
+for(const id of ['artboard-title','artboard-caption'])$(id).addEventListener('input',renderArtboard);
+$('artboard-download').addEventListener('click',async()=>{
+  if(artboardBusy)return;
+  const {settings,outputHeight:h}=data.layout,w=settings.outputWidth;
+  const format=$('artboard-format').value, type='image/'+format;
+  let canvas;
+  artboardBusy=true;$('artboard-download').disabled=true;
+  try{
+    const name=exportFileName(w,h,format);
+    canvas=document.createElement('canvas');
+    paintArtboard(canvas,w,h,artboardOptions());
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,type,0.92));
+    if(!blob||blob.type!==type)throw new Error('Image encoding unavailable');
+    const url=URL.createObjectURL(blob),link=el('a');
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('artboard-status').textContent=t('artboardDone');
+  }catch{$('artboard-status').textContent=t('artboardError');}
+  finally{
+    if(canvas){canvas.width=1;canvas.height=1;}
+    artboardBusy=false;$('artboard-download').disabled=!canExport(data.layout.settings.outputWidth,data.layout.outputHeight);
+  }
+});
 function renderLayout(){
   const layout=data.layout,settings=layout.settings;
   for(const [id,key] of Object.entries(layoutInputs))$(id).value=String(settings[key]);
@@ -221,6 +272,7 @@ function render(){
   }));
   $('fluid-output').textContent=data.fluid;
   renderLayout();
+  renderArtboard();
   renderBrand();
   renderProjects();
   $('space-scale').replaceChildren(...data.space.map(size=>{

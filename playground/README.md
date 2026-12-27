@@ -4,6 +4,8 @@ A free bilingual browser-native workspace by [DAWA STUDIO](https://dawastudio.co
 
 ## Features
 
+- Artboard & export lab: choose 1080 × 1080, 1080 × 1350, 1080 × 1920 or 1920 × 1080 presets, or set the existing aspect and width. Compose an original palette card with editable title and caption, your current palette and direction, and export an exact-size opaque RGB PNG or JPEG. Browser font rendering may vary. Maximum 8,192 pixels per side and 16 megapixels; artwork text is temporary, excluded from project snapshots and share links. The raster card is for digital use, not a CMYK/print-ready file. Print sizing, bleed, freeform editing and image import remain future work.
+
 - Project library: save up to 20 named snapshots, load a selected snapshot after confirmation, remove a selected snapshot, and export or import a versioned JSON backup. Import adds a separate snapshot; duplicate names are rejected. Saved snapshots do not automatically change when you edit the live workspace. Backups include the private brief and design settings, so keep them secure. Browser storage can be cleared or unavailable; retain exported backups for important work. Shared links and token exports never include snapshot names or briefs.
 
 - Brand guidelines generator: enter a project name, tagline and creative direction; the board updates with your palette, type, spacing, layout and contrast checks. Download a standalone HTML document and use your browser's print / Save as PDF dialog. The brief is stored separately in the current browser, never encoded in shared workspace links or token exports. Use Clear brief to remove it. The exported board credits DAWA Design Engine; it does not imply the sample brand belongs to DAWA STUDIO.
