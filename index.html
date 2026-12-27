@@ -39,6 +39,18 @@
     <button type="button" id="reset" class="quiet" data-i="reset">Reset workspace</button>
   </div>
   <noscript>This playground requires JavaScript to calculate and export your design tokens.</noscript>
+  <section class="panel project-workbench" aria-labelledby="projects-title">
+    <div class="section-head"><h2 id="projects-title" data-i="projectsTitle">Project library</h2><span class="small" data-i="projectsLocal">Saved in this browser</span></div>
+    <p class="small" data-i="projectsIntro">Save a named snapshot of your settings and brand brief. Loading replaces the current workspace; saved snapshots stay unchanged.</p>
+    <div class="project-fields">
+      <label for="project-name"><span data-i="projectName">Snapshot name</span><input id="project-name" maxlength="80" dir="auto" autocomplete="off"></label>
+      <label for="project-select"><span data-i="projectSelect">Saved snapshots</span><select id="project-select" dir="auto"><option value="">No saved snapshots</option></select></label>
+    </div>
+    <div class="actions"><button id="project-save" type="button" class="primary" data-i="projectSave">Save snapshot</button><button id="project-load" type="button" data-i="projectLoad" disabled>Load selected</button><button id="project-export" type="button" data-i="projectExport" disabled>Export selected JSON</button><button id="project-remove" type="button" data-i="projectRemove" disabled>Remove selected</button></div>
+    <label class="project-import" for="project-import"><span data-i="projectImport">Import snapshot JSON</span><input type="file" id="project-import" accept=".json,application/json"></label>
+    <p class="small" data-i="projectPrivacy">Backups contain your brand brief and settings. Keep confidential files private. Import adds a snapshot without opening or overwriting existing work.</p>
+    <p id="project-status" class="status" role="status"></p>
+  </section>
   <div class="workspace">
     <section class="panel controls" aria-labelledby="controls-title">
       <h2 id="controls-title" data-i="controls">System controls</h2>

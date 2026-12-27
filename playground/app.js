@@ -2,6 +2,8 @@ import { contrastRatio, hexToRgb, rgbToHex } from '../src/index.js';
 import { DEFAULT, PRESETS, ROLES, normalise, encodeState, decodeState, derive } from './model.js';
 import { BRIEF_KEY, DEFAULT_BRIEF, normaliseBrief, createBrandBoard, exportBrandBoard, BRAND_BOARD_CSS } from './brand.js';
 
+import { PROJECTS_KEY, MAX_BACKUP_BYTES, createProject, encodeProject, decodeProject, readProjects, addProject, removeProject } from './projects.js';
+
 const $ = (id) => document.getElementById(id);
 const words={
   en:{nav:'Workspace navigation',skip:'Skip to workspace',eyebrow:'OPEN SOURCE · DESIGN WORKSPACE',title:'Build a design system. Make it yours.',intro:'Shape your palette, test contrast and generate reusable tokens in one workspace.',reset:'Reset workspace',controls:'System controls',presets:'Presets',studio:'Studio',editorial:'Editorial',mono:'Mono',palette:'Palette',primary:'Primary',accent:'Accent',surface:'Surface',ink:'Ink',scales:'Scales',base:'Base type size',ratio:'Type ratio',spacing:'Spacing unit',direction:'Preview direction',sampleBrand:'FORM / STUDIO',live:'LIVE PREVIEW',previewTitle:'Clarity in every detail.',previewText:'A visual language built from colour, type, rhythm and space.',sampleAction:'Explore the system',previewNote:'Live application of your tokens',ramp:'Colour ramp',rampNote:'Primary → surface · sRGB',contrast:'Contrast checks',pair:'Pair',contrastRatio:'Ratio',contrastNote:'AA and AAA use normal text thresholds (4.5:1 and 7:1). This is not a complete accessibility audit.',pass:'Pass',fail:'Fail',pairs:'AA pairs passed',typeScale:'Typography',spaceScale:'Spacing',fluid:'Fluid CSS size',export:'Export design tokens',json:'Download JSON',css:'Download CSS',copy:'Copy CSS',share:'Share workspace',privacy:'Changes are saved in this browser when available. Shared links contain your settings, not personal data.',shareLabel:'Shareable link',license:'MIT Licence',copied:'Copied to clipboard.',copyFailed:'Clipboard unavailable. You can download the CSS instead.',shared:'Shareable link copied.',shareFailed:'Copy the selected link to share your settings.',downloaded:'Download requested.',invalidHex:'Enter a valid #RGB or #RRGGBB colour.',resetDone:'Workspace reset.',typeSample:'Aa',choose:'Choose colour',hex:'Hex value'},
@@ -13,6 +15,8 @@ Object.assign(words.en,{byStudio:'A project by DAWA STUDIO',founder:'Created by 
 Object.assign(words.ar,{byStudio:'مشروع من DAWA STUDIO',founder:'من إبداع محمد ضوهـ.',freeCore:'مساحة إبداعية مجانية ومفتوحة المصدر للمصممين.',studioSite:'موقع الاستوديو',portfolio:'معرض الأعمال',shareStudio:'شارك المنصة',studioShareLink:'رابط المنصة',studioCopied:'تم نسخ رابط المنصة.',studioCopyFallback:'انسخ الرابط المحدد لمشاركة المنصة.'});
 Object.assign(words.en,{jumpBrand:'Create a brand board ↓',brandTitle:'Brand guidelines generator',brandLocal:'Local to this browser',brandIntro:'Turn your live design system into a client-ready brand foundations document.',briefName:'Brand / project name',briefTagline:'Tagline',briefDescription:'Brand direction / concept',downloadBrand:'Download brand board (HTML)',clearBrief:'Clear brief',brandPrivacy:'Open the downloaded HTML to print or save as PDF. Brief text stays in this browser and is included in the downloaded document, not workspace share links or tokens.',brandDownload:'Brand board download requested.',briefCleared:'Brand brief cleared.'});
 Object.assign(words.ar,{jumpBrand:'أنشئ لوحة هوية ↓',brandTitle:'منشئ دليل الهوية البصرية',brandLocal:'محلي في هذا المتصفح',brandIntro:'حوّل نظام التصميم المباشر إلى مستند لأسس الهوية لتقديمه للعميل.',briefName:'اسم العلامة / المشروع',briefTagline:'العبارة التعريفية',briefDescription:'التوجه الإبداعي / فكرة الهوية',downloadBrand:'تنزيل لوحة الهوية (HTML)',clearBrief:'مسح الموجز',brandPrivacy:'افتح ملف HTML الذي نزّلته لطباعته أو حفظه PDF. يبقى نص الموجز في المتصفح ويظهر في المستند المُنزّل فقط، وليس في روابط المشاركة أو رموز التصميم.',brandDownload:'تم طلب تنزيل لوحة الهوية.',briefCleared:'تم مسح موجز الهوية.'});
+Object.assign(words.en,{projectsTitle:'Project library',projectsLocal:'Saved in this browser',projectsIntro:'Save a named snapshot of your settings and brand brief. Loading replaces the current workspace; saved snapshots stay unchanged.',projectName:'Snapshot name',projectSelect:'Saved snapshots',projectSave:'Save snapshot',projectLoad:'Load selected',projectExport:'Export selected JSON',projectRemove:'Remove selected',projectImport:'Import snapshot JSON',projectPrivacy:'Backups contain your brand brief and settings. Keep confidential files private. Import adds a snapshot without opening or overwriting existing work.',projectEmpty:'No saved snapshots',projectChoose:'Choose a snapshot',projectSaved:'Snapshot saved.',projectImported:'Snapshot imported. Select Load to open it.',projectLoaded:'Snapshot loaded.',projectLoadedUnsaved:'Snapshot loaded, but current workspace persistence is unavailable.',projectRemoved:'Snapshot removed.',projectNameError:'Enter a name of 1–80 characters.',projectDuplicate:'That name already exists. Choose a different name.',projectLimit:'The library is full (20 snapshots). Export a backup before removing a snapshot.',projectInvalid:'Invalid or unsupported project file. Nothing was imported.',projectStorage:'Project library unavailable. Existing saved data has not been overwritten.',projectLoadConfirm:'Replace the current workspace and brand brief? Save a snapshot first if needed.',projectRemoveConfirm:'Remove the selected snapshot from this browser? Export a backup first if needed.'});
+Object.assign(words.ar,{projectsTitle:'مكتبة المشروعات',projectsLocal:'محفوظة في هذا المتصفح',projectsIntro:'احفظ نسخة باسم من إعداداتك وموجز الهوية. يحل التحميل محل مساحة العمل الحالية ولا يغيّر النسخ المحفوظة.',projectName:'اسم النسخة',projectSelect:'النسخ المحفوظة',projectSave:'حفظ نسخة',projectLoad:'تحميل المحددة',projectExport:'تصدير المحددة JSON',projectRemove:'إزالة المحددة',projectImport:'استيراد نسخة JSON',projectPrivacy:'تتضمن النسخ الاحتياطية موجز الهوية والإعدادات. احتفظ بالملفات السرية خاصة. يضيف الاستيراد نسخة دون فتح العمل الحالي أو الكتابة فوق النسخ الأخرى.',projectEmpty:'لا توجد نسخ محفوظة',projectChoose:'اختر نسخة',projectSaved:'تم حفظ النسخة.',projectImported:'تم استيراد النسخة. اختر تحميل لفتحها.',projectLoaded:'تم تحميل النسخة.',projectLoadedUnsaved:'تم التحميل، لكن حفظ مساحة العمل الحالية غير متاح.',projectRemoved:'تمت إزالة النسخة.',projectNameError:'أدخل اسماً من ١ إلى ٨٠ حرفاً.',projectDuplicate:'هذا الاسم موجود بالفعل. اختر اسماً آخر.',projectLimit:'المكتبة ممتلئة (٢٠ نسخة). صدّر نسخة احتياطية قبل إزالة أي نسخة.',projectInvalid:'ملف مشروع غير صالح أو غير مدعوم. لم يتم الاستيراد.',projectStorage:'مكتبة المشروعات غير متاحة. لم تتم الكتابة فوق البيانات المحفوظة.',projectLoadConfirm:'استبدال مساحة العمل الحالية وموجز الهوية؟ احفظ نسخة أولاً عند الحاجة.',projectRemoveConfirm:'إزالة النسخة المحددة من هذا المتصفح؟ صدّر نسخة احتياطية أولاً عند الحاجة.'});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -30,12 +34,13 @@ function el(tag,cls,text){
 }
 function update(patch){
   state=normalise({...state,...patch});
-  try { localStorage.setItem(storageKey,encodeState(state)); } catch {}
+  let persisted=true;try { localStorage.setItem(storageKey,encodeState(state)); } catch {persisted=false;}
   // A previously shared URL should not override subsequent local edits on reload.
   if(location.hash.startsWith('#state='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
   $('share-url').hidden=true;$('share-label').hidden=true;
   $('status').textContent='';
   render();
+  return persisted;
 }
 function setColour(role,value,field){
   try{
@@ -97,7 +102,7 @@ function readBrief(){
 let brief=readBrief();
 const briefFields={name:'brief-name',tagline:'brief-tagline',description:'brief-description'};
 const brandStyles=el('style');brandStyles.textContent=BRAND_BOARD_CSS;document.head.append(brandStyles);
-function saveBrief(){try{localStorage.setItem(BRIEF_KEY,JSON.stringify(brief));}catch{}}
+function saveBrief(){try{localStorage.setItem(BRIEF_KEY,JSON.stringify(brief));return true;}catch{return false;}}
 function renderBrand(){ $('brand-board').innerHTML=createBrandBoard(state,brief).html; }
 for(const [key,id] of Object.entries(briefFields)){
   $(id).value=brief[key];
@@ -108,6 +113,71 @@ $('download-brand').addEventListener('click',()=>{
   download('dawa-brand-guidelines.html',exportBrandBoard(state,brief),'text/html;charset=utf-8','brand-status');
   $('brand-status').textContent=t('brandDownload');
 });
+// Named snapshots are explicit copies; changing live settings never overwrites them.
+const projectStatus=key=>{$('project-status').textContent=t(key);};
+let projectSelection='';
+function renderProjects(){
+  let projects;
+  try{projects=readProjects(localStorage);$('project-save').disabled=false;$('project-import').disabled=false;}
+  catch{projects=[];$('project-save').disabled=true;$('project-import').disabled=true;projectStatus('projectStorage');}
+  const select=$('project-select');
+  const placeholder=el('option','',t(projects.length?'projectChoose':'projectEmpty'));placeholder.value='';
+  select.replaceChildren(placeholder,...projects.map(p=>{const option=el('option','',p.name);option.value=p.name;return option;}));
+  if(!projects.some(p=>p.name===projectSelection))projectSelection='';
+  select.value=projectSelection;
+  for(const id of ['project-load','project-export','project-remove'])$(id).disabled=!projectSelection;
+}
+function selectedProject(){
+  const project=readProjects(localStorage).find(p=>p.name===projectSelection);
+  if(!project)throw new Error('missing');
+  return project;
+}
+function projectError(error,importing=false){
+  const key=({name:'projectNameError',duplicate:'projectDuplicate',limit:'projectLimit'})[error.message];
+  return key||((importing&&(error instanceof SyntaxError||error.message==='format'))?'projectInvalid':'projectStorage');
+}
+$('project-select').addEventListener('change',()=>{projectSelection=$('project-select').value;renderProjects();$('project-status').textContent='';});
+$('project-save').addEventListener('click',()=>{
+  try{
+    const project=createProject($('project-name').value,state,brief);
+    addProject(localStorage,project);projectSelection=project.name;renderProjects();
+    $('project-name').value='';projectStatus('projectSaved');
+  }catch(error){projectStatus(projectError(error));}
+});
+$('project-load').addEventListener('click',()=>{
+  try{
+    const project=selectedProject();
+    if(!window.confirm(t('projectLoadConfirm')))return;
+    brief=normaliseBrief(project.brief);
+    for(const [key,id] of Object.entries(briefFields))$(id).value=brief[key];
+    const briefSaved=saveBrief();
+    const stateSaved=update(project.state);
+    $('brand-status').textContent='';
+    projectStatus(briefSaved&&stateSaved?'projectLoaded':'projectLoadedUnsaved');
+  }catch(error){projectStatus(projectError(error));}
+});
+$('project-export').addEventListener('click',()=>{
+  try{download('dawa-project.json',encodeProject(selectedProject()),'application/json','project-status');}
+  catch(error){projectStatus(projectError(error));}
+});
+$('project-remove').addEventListener('click',()=>{
+  try{
+    const project=selectedProject();if(!window.confirm(t('projectRemoveConfirm')))return;
+    removeProject(localStorage,project.name);projectSelection='';renderProjects();projectStatus('projectRemoved');
+  }catch(error){projectStatus(projectError(error));}
+});
+$('project-import').addEventListener('change',async()=>{
+  const input=$('project-import'),file=input.files[0];if(!file)return;
+  input.value='';
+  let project;
+  try{
+    if(file.size>MAX_BACKUP_BYTES)throw new Error('format');
+    project=decodeProject(await file.text());
+  }catch{projectStatus('projectInvalid');return;}
+  try{addProject(localStorage,project);projectSelection=project.name;renderProjects();projectStatus('projectImported');}
+  catch(error){projectStatus(projectError(error));}
+});
+window.addEventListener('storage',event=>{if(event.key===PROJECTS_KEY||event.key===null)renderProjects();});
 function render(){
   data=derive(state);
   document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
@@ -152,6 +222,7 @@ function render(){
   $('fluid-output').textContent=data.fluid;
   renderLayout();
   renderBrand();
+  renderProjects();
   $('space-scale').replaceChildren(...data.space.map(size=>{
     const row=el('div','space-row'),bar=el('span','space-bar'+(size===0?' zero':''));
     bar.style.width=(size/data.space.at(-1)*72)+'%';row.append(bar,el('span','unit',size+' px'));return row;
