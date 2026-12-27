@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { assets, buildPlayground } from '../scripts/build-playground.mjs';
+import { assets, buildPlayground, playgroundRevision, versionedAssets } from '../scripts/build-playground.mjs';
 
 const dist=await buildPlayground();
-const allow=new Set(assets);
+const revision=await playgroundRevision();
+const allow=new Set([...assets,...versionedAssets.map(name=>revision+'/'+name)]);
 const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',webp:'image/webp'};
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
@@ -25,6 +26,8 @@ try{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(origin);
   await page.locator('#ramp .swatch').last().waitFor();
+  assert.match(await page.locator('script[type=module]').getAttribute('src'),/^\.\/revision-[a-f0-9]{16}\/playground\/app\.js$/);
+  assert.equal(await page.locator('#canvas-title').textContent(),'Artboard & export lab');
   assert.equal(await page.locator('#ramp .swatch').count(),7);
   assert.equal(await page.locator('.brand-mark').evaluate(img=>img.complete&&img.naturalWidth),656);
   assert.equal(await page.locator('.footer-lockup img').evaluate(img=>img.complete&&img.naturalWidth),2048);
