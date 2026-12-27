@@ -2,6 +2,8 @@
 
 ## Unreleased — Studio preview
 
+- Add a bilingual local project library with named snapshots of design settings and brand briefs, explicit restore and removal, and versioned JSON backups. Reject malformed, oversized, duplicate or unsupported imports without overwriting existing projects. Keep snapshots out of share links and token exports.
+
 - Add a bilingual live brand foundations generator with local-only project brief, palette, typography, spacing, layout and contrast summary. Download self-contained HTML for presentation and browser print/PDF; keep brief text out of token and share-link exports.
 
 - Integrate original DAWA STUDIO logo assets, creator website/portfolio links, favicon, public social-sharing metadata and a separate Studio sharing control.
