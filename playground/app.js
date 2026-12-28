@@ -2,7 +2,7 @@ import { contrastRatio, hexToRgb, rgbToHex } from '../src/index.js';
 import { DEFAULT, PRESETS, ROLES, normalise, encodeState, decodeState, derive } from './model.js';
 import { BRIEF_KEY, DEFAULT_BRIEF, normaliseBrief, createBrandBoard, exportBrandBoard, BRAND_BOARD_CSS } from './brand.js';
 
-import { EXPORT_PRESETS, canExport, exportFileName, paintArtboard } from './artboard.js';
+import { EXPORT_PRESETS, canExport, exportFileName, paintArtboard, printPlan } from './artboard.js';
 
 import { PROJECTS_KEY, MAX_BACKUP_BYTES, createProject, encodeProject, decodeProject, readProjects, addProject, removeProject } from './projects.js';
 
@@ -21,6 +21,8 @@ Object.assign(words.en,{projectsTitle:'Project library',projectsLocal:'Saved in 
 Object.assign(words.ar,{projectsTitle:'مكتبة المشروعات',projectsLocal:'محفوظة في هذا المتصفح',projectsIntro:'احفظ نسخة باسم من إعداداتك وموجز الهوية. يحل التحميل محل مساحة العمل الحالية ولا يغيّر النسخ المحفوظة.',projectName:'اسم النسخة',projectSelect:'النسخ المحفوظة',projectSave:'حفظ نسخة',projectLoad:'تحميل المحددة',projectExport:'تصدير المحددة JSON',projectRemove:'إزالة المحددة',projectImport:'استيراد نسخة JSON',projectPrivacy:'تتضمن النسخ الاحتياطية موجز الهوية والإعدادات. احتفظ بالملفات السرية خاصة. يضيف الاستيراد نسخة دون فتح العمل الحالي أو الكتابة فوق النسخ الأخرى.',projectEmpty:'لا توجد نسخ محفوظة',projectChoose:'اختر نسخة',projectSaved:'تم حفظ النسخة.',projectImported:'تم استيراد النسخة. اختر تحميل لفتحها.',projectLoaded:'تم تحميل النسخة.',projectLoadedUnsaved:'تم التحميل، لكن حفظ مساحة العمل الحالية غير متاح.',projectRemoved:'تمت إزالة النسخة.',projectNameError:'أدخل اسماً من ١ إلى ٨٠ حرفاً.',projectDuplicate:'هذا الاسم موجود بالفعل. اختر اسماً آخر.',projectLimit:'المكتبة ممتلئة (٢٠ نسخة). صدّر نسخة احتياطية قبل إزالة أي نسخة.',projectInvalid:'ملف مشروع غير صالح أو غير مدعوم. لم يتم الاستيراد.',projectStorage:'مكتبة المشروعات غير متاحة. لم تتم الكتابة فوق البيانات المحفوظة.',projectLoadConfirm:'استبدال مساحة العمل الحالية وموجز الهوية؟ احفظ نسخة أولاً عند الحاجة.',projectRemoveConfirm:'إزالة النسخة المحددة من هذا المتصفح؟ صدّر نسخة احتياطية أولاً عند الحاجة.'});
 Object.assign(words.en,{"canvasTitle":"Artboard & export lab","jumpArtboard":"Create an artboard ↓","exportPreset":"Size preset","customSize":"Custom aspect and width","squareSize":"Square · 1080 × 1080","portraitSize":"Portrait · 1080 × 1350","storySize":"Story · 1080 × 1920","landscapeSize":"Landscape · 1920 × 1080","artboardCard":"Palette card","artboardIntro":"Create a shareable palette card from your live colours. Choose its size above, then customise the text and download the artwork.","artboardTitle":"Short title","artboardCaption":"Short caption","artboardFormat":"File format","artboardPreview":"Palette card preview","artboardDefaultTitle":"Your colour system","artboardDefaultCaption":"A palette built for consistency.","artboardPrivacy":"Text is temporary and stays in this browser. Exported files are opaque RGB images, not print-ready files. Limits: 8,192 pixels per side and 16 megapixels.","artboardDownload":"Download artwork","artboardTooLarge":"Choose smaller dimensions to export this artwork.","artboardError":"The browser could not create this image. Try a smaller size or PNG.","artboardDone":"Artwork download requested."});
 Object.assign(words.ar,{"canvasTitle":"لوحة التصميم والتصدير","jumpArtboard":"أنشئ لوحة تصميم ↓","exportPreset":"مقاس جاهز","customSize":"نسبة وعرض مخصصان","squareSize":"مربع · 1080 × 1080","portraitSize":"طولي · 1080 × 1350","storySize":"قصة · 1080 × 1920","landscapeSize":"عرضي · 1920 × 1080","artboardCard":"بطاقة لوحة الألوان","artboardIntro":"أنشئ بطاقة ألوان قابلة للمشاركة من ألوانك الحالية. اختر المقاس ثم خصص النص ونزّل التصميم.","artboardTitle":"عنوان قصير","artboardCaption":"وصف قصير","artboardFormat":"صيغة الملف","artboardPreview":"معاينة بطاقة الألوان","artboardDefaultTitle":"نظام ألوانك","artboardDefaultCaption":"لوحة ألوان لهوية متناسقة.","artboardPrivacy":"النص مؤقت ويبقى في المتصفح. المخرجات صور RGB غير شفافة وليست ملفات جاهزة للطباعة. الحد الأقصى: 8192 بكسل لكل ضلع و16 ميجابكسل.","artboardDownload":"تنزيل التصميم","artboardTooLarge":"اختر أبعاداً أصغر لتصدير التصميم.","artboardError":"تعذر إنشاء الصورة في المتصفح. جرّب مقاساً أصغر أو PNG.","artboardDone":"تم طلب تنزيل التصميم."});
+Object.assign(words.en,{"printTitle":"Print setup","printPlanning":"Production planning","printIntro":"Plan independent trim dimensions, bleed and safe area at your required raster resolution. Confirm these settings with your printer.","printUnit":"Trim unit","printWidth":"Trim width","printHeight":"Trim height","printPpi":"Resolution (PPI)","printBleed":"Bleed per edge (mm)","printSafe":"Safe margin per edge (mm)","printTrim":"Trim size","printTotal":"Size including bleed","printSafeSize":"Safe area","printLegendBleed":"Bleed","printNote":"Values are interpreted in the selected unit; pixel sizes are rounded. PPI is for raster detail, not printer DPI. This is a geometry plan, not a print-ready artwork or CMYK conversion. Settings are temporary.","printDownload":"Download print specification (JSON)","jumpPrint":"Plan print sizes ↓","printInvalid":"Enter valid positive dimensions, an integer PPI from 1 to 2,400 and margins that leave a positive safe area. Pixel inputs must be whole numbers.","printOverLimit":"This geometry is valid, but the full raster dimensions exceed the Studio image-export limit. Use the specification in your production software.","printWithinLimit":"The calculated full raster dimensions are within the Studio's size limit. This does not certify a print-ready file."});
+Object.assign(words.ar,{"printTitle":"إعداد الطباعة","printPlanning":"تخطيط الإنتاج","printIntro":"خطط لمقاس القص المستقل وهوامش النزف والأمان بدقة الصور المطلوبة. تأكد من المواصفات مع جهة الطباعة.","printUnit":"وحدة مقاس القص","printWidth":"عرض القص","printHeight":"ارتفاع القص","printPpi":"الدقة (بكسل/بوصة PPI)","printBleed":"نزف لكل جانب (مم)","printSafe":"هامش أمان لكل جانب (مم)","printTrim":"مقاس القص","printTotal":"المقاس شاملاً النزف","printSafeSize":"منطقة الأمان","printLegendBleed":"النزف","printNote":"تُفسّر القيم بالوحدة المختارة وتُقرّب أبعاد البكسل. PPI يخص دقة الصورة وليس DPI للطابعة. هذه مواصفات هندسية وليست ملفاً جاهزاً للطباعة أو تحويلاً إلى CMYK. الإعدادات مؤقتة.","printDownload":"تنزيل مواصفات الطباعة (JSON)","jumpPrint":"خطط لمقاسات الطباعة ↓","printInvalid":"أدخل أبعاداً موجبة ودقة صحيحة من 1 إلى 2400 وهوامش تترك مساحة أمان موجبة. يجب أن تكون قيم البكسل أعداداً صحيحة.","printOverLimit":"الأبعاد الهندسية صالحة، لكن الصورة الكاملة تتجاوز حد التصدير في Studio. استخدم المواصفات في برنامج الإنتاج.","printWithinLimit":"أبعاد الصورة الكاملة المحسوبة ضمن حد المقاس في Studio. هذا لا يعني أن الملف جاهز للطباعة."});
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
@@ -129,6 +131,32 @@ $('artboard-download').addEventListener('click',async()=>{
     if(canvas){canvas.width=1;canvas.height=1;}
     artboardBusy=false;$('artboard-download').disabled=!canExport(data.layout.settings.outputWidth,data.layout.outputHeight);
   }
+});
+const printInputs=['print-width','print-height','print-ppi','print-bleed','print-safe','print-unit'];
+function currentPrintPlan(){
+  return printPlan({width:$('print-width').valueAsNumber,height:$('print-height').valueAsNumber,
+    unit:$('print-unit').value,ppi:$('print-ppi').valueAsNumber,bleedMm:$('print-bleed').valueAsNumber,safeMm:$('print-safe').valueAsNumber});
+}
+function renderPrint(){
+  const plan=currentPrintPlan();
+  $('print-download').disabled=!plan;
+  $('print-results').hidden=!plan;
+  $('print-download-status').textContent='';
+  if(!plan){$('print-status').textContent=t('printInvalid');return;}
+  const format=s=>s.mm.width.toFixed(2)+' × '+s.mm.height.toFixed(2)+' mm · '+s.px.width+' × '+s.px.height+' px';
+  for(const key of ['trim','bleed','safe'])$('print-'+key+'-dimensions').textContent=format(plan[key]);
+  const w=plan.bleed.mm.width,h=plan.bleed.mm.height;
+  const proof=$('print-proof'),trim=$('print-trim-box'),safe=$('print-safe-box');
+  const scale=200/Math.max(w,h);
+  proof.style.width=(w*scale)+'px';proof.style.aspectRatio=w+' / '+h;
+  trim.style.inset=(plan.bleedMm/h*100)+'% '+(plan.bleedMm/w*100)+'%';
+  safe.style.inset=(plan.safeMm/plan.trim.mm.height*100)+'% '+(plan.safeMm/plan.trim.mm.width*100)+'%';
+  $('print-status').textContent=t(plan.rasterWithinStudioLimits?'printWithinLimit':'printOverLimit');
+}
+for(const id of printInputs)$(id).addEventListener(id==='print-unit'?'change':'input',renderPrint);
+$('print-download').addEventListener('click',()=>{
+  const plan=currentPrintPlan();
+  if(plan)download('dawa-print-specification.json',JSON.stringify(plan,null,2),'application/json','print-download-status');
 });
 function renderLayout(){
   const layout=data.layout,settings=layout.settings;
@@ -273,6 +301,7 @@ function render(){
   $('fluid-output').textContent=data.fluid;
   renderLayout();
   renderArtboard();
+  renderPrint();
   renderBrand();
   renderProjects();
   $('space-scale').replaceChildren(...data.space.map(size=>{

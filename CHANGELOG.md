@@ -2,6 +2,8 @@
 
 ## Unreleased — Studio preview
 
+- Add bilingual print setup: independent physical/pixel trim dimensions, PPI, configurable per-edge bleed and safe margins, visual geometry preview, raster-size guidance and downloadable JSON specification (not print-ready artwork).
+
 - Use content-versioned JavaScript and CSS paths in the static build to prevent a previously cached script from being loaded by new Studio HTML.
 
 - Artboard & export lab: choose square, portrait, story or landscape dimensions, customise an original palette card with live colours and short text, and export exact-size PNG or JPEG locally. Bound raster exports to 8,192 pixels per side and 16 megapixels; keep temporary artwork text out of saved state and shared links.

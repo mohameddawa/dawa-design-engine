@@ -7,7 +7,7 @@
 - 0.1.x: core utilities and npm publishing.
 - 0.2.0: colour interpolation, contrast matrices, spacing, fluid typography, token validation and TypeScript declarations.
 - Studio public preview: bilingual playground, palette and contrast tools, type and spacing, RTL, token exports, local persistence and share links.
-- Layout foundations: grids and artboard sizing. Brand foundations: live project brief and printable HTML brand board. Project foundations: up to 20 named local snapshots with validated portable JSON import/export. Digital production: artboard presets and original palette-card PNG/JPEG exports. Next: physical units, print resolution and bleed, local image import, templates, explicit snapshot updates and broader production tools.
+- Layout foundations: grids and artboard sizing. Brand foundations: live project brief and printable HTML brand board. Project foundations: up to 20 named local snapshots with validated portable JSON import/export. Digital production: artboard presets and original palette-card PNG/JPEG exports. Print planning: physical trim dimensions, raster resolution, bleed and safe area with downloadable JSON geometry specification. Next: print artwork integration, local image import, templates, explicit snapshot updates and broader production tools.
 
 ## Expansion tracks (prioritised by workflow value)
 
