@@ -60,3 +60,20 @@ export function paintArtboard(canvas,width,height,{palette,title,caption,directi
     ctx.fillText(colour.toUpperCase(),x+swatchW/2,swatchY+swatchH*.75,swatchW*.9);
   }
 }
+
+/** Plan physical trim, per-edge bleed and per-edge safe area; no artwork is generated. */
+export function printPlan({width,height,unit,ppi,bleedMm,safeMm}){
+  if(![width,height,ppi,bleedMm,safeMm].every(Number.isFinite)||
+    width<=0||height<=0||!Number.isInteger(ppi)||ppi<1||ppi>2400||
+    bleedMm<0||bleedMm>1000||safeMm<0||safeMm>1000||
+    !['mm','cm','in','px'].includes(unit)||
+    (unit==='px'&&(!Number.isSafeInteger(width)||!Number.isSafeInteger(height))))return null;
+  const factor=unit==='mm'?1:unit==='cm'?10:unit==='in'?25.4:25.4/ppi;
+  const w=width*factor,h=height*factor;
+  if(w<0.1||h<0.1||w>10000||h>10000||safeMm*2>=Math.min(w,h))return null;
+  const size=(w,h)=>({mm:{width:w,height:h},px:{width:Math.round(w/25.4*ppi),height:Math.round(h/25.4*ppi)}});
+  const trim=size(w,h),bleed=size(w+2*bleedMm,h+2*bleedMm),safe=size(w-2*safeMm,h-2*safeMm);
+  if([trim,bleed,safe].some(s=>s.px.width<1||s.px.height<1))return null;
+  return {version:1,unit,ppi,bleedMm,safeMm,trim,bleed,safe,
+    rasterWithinStudioLimits:canExport(bleed.px.width,bleed.px.height)};
+}

@@ -35,7 +35,7 @@
   <div class="intro">
     <div><p class="eyebrow" data-i="eyebrow">OPEN SOURCE · DESIGN WORKSPACE</p>
     <h1 data-i="title">Build a design system.<br>Make it yours.</h1>
-    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p><a class="tool-jump" href="#artboard-export" data-i="jumpArtboard">Create an artboard ↓</a> <a class="tool-jump" href="#brand-guidelines" data-i="jumpBrand">Create a brand board ↓</a></div>
+    <p class="lead" data-i="intro">Shape your palette, test contrast and generate reusable tokens in one workspace.</p><a class="tool-jump" href="#artboard-export" data-i="jumpArtboard">Create an artboard ↓</a> <a class="tool-jump" href="#print-setup" data-i="jumpPrint">Plan print sizes ↓</a> <a class="tool-jump" href="#brand-guidelines" data-i="jumpBrand">Create a brand board ↓</a></div>
     <button type="button" id="reset" class="quiet" data-i="reset">Reset workspace</button>
   </div>
   <noscript>This playground requires JavaScript to calculate and export your design tokens.</noscript>
@@ -134,6 +134,33 @@
         <p class="small" data-i="artboardPrivacy">Text is temporary and stays in this browser. Exported files are opaque RGB images, not print-ready files. Limits: 8,192 pixels per side and 16 megapixels.</p>
         <div class="actions"><button type="button" id="artboard-download" class="primary" data-i="artboardDownload">Download artwork</button></div>
         <p id="artboard-status" class="status" role="status"></p>
+      </section>
+      <section class="panel print-workbench" id="print-setup" aria-labelledby="print-title">
+        <div class="section-head"><h2 id="print-title" data-i="printTitle">Print setup</h2><span class="small" data-i="printPlanning">Production planning</span></div>
+        <p class="small" data-i="printIntro">Plan independent trim dimensions, bleed and safe area at your required raster resolution. Confirm these settings with your printer.</p>
+        <div class="layout-fields print-fields">
+          <label for="print-unit"><span data-i="printUnit">Trim unit</span><select id="print-unit" dir="ltr"><option value="mm">mm</option><option value="cm">cm</option><option value="in">in</option><option value="px">px</option></select></label>
+          <label for="print-width"><span data-i="printWidth">Trim width</span><input id="print-width" type="number" min="0.01" step="any" value="210" dir="ltr"></label>
+          <label for="print-height"><span data-i="printHeight">Trim height</span><input id="print-height" type="number" min="0.01" step="any" value="297" dir="ltr"></label>
+          <label for="print-ppi"><span data-i="printPpi">Resolution (PPI)</span><input id="print-ppi" type="number" min="1" max="2400" step="1" value="300" dir="ltr"></label>
+          <label for="print-bleed"><span data-i="printBleed">Bleed per edge (mm)</span><input id="print-bleed" type="number" min="0" max="1000" step="any" value="3" dir="ltr"></label>
+          <label for="print-safe"><span data-i="printSafe">Safe margin per edge (mm)</span><input id="print-safe" type="number" min="0" max="1000" step="any" value="5" dir="ltr"></label>
+        </div>
+        <div id="print-results" class="print-results" aria-live="polite">
+          <div class="print-values">
+            <div><span data-i="printTrim">Trim size</span><strong id="print-trim-dimensions" dir="ltr"></strong></div>
+            <div><span data-i="printTotal">Size including bleed</span><strong id="print-bleed-dimensions" dir="ltr"></strong></div>
+            <div><span data-i="printSafeSize">Safe area</span><strong id="print-safe-dimensions" dir="ltr"></strong></div>
+          </div>
+          <div class="print-proof-wrap">
+            <div id="print-proof" aria-hidden="true"><div id="print-trim-box"><div id="print-safe-box"></div></div></div>
+            <div class="print-legend"><span><i class="bleed-key"></i><span data-i="printLegendBleed">Bleed</span></span><span><i class="trim-key"></i><span data-i="printTrim">Trim size</span></span><span><i class="safe-key"></i><span data-i="printSafeSize">Safe area</span></span></div>
+          </div>
+        </div>
+        <p id="print-status" class="status" role="status"></p>
+        <p class="small" data-i="printNote">Values are interpreted in the selected unit; pixel sizes are rounded. PPI is for raster detail, not printer DPI. This is a geometry plan, not a print-ready artwork or CMYK conversion. Settings are temporary.</p>
+        <div class="actions"><button type="button" id="print-download" class="primary" data-i="printDownload">Download print specification (JSON)</button></div>
+        <p id="print-download-status" class="status" role="status"></p>
       </section>
       <section class="panel brand-workbench" id="brand-guidelines" aria-labelledby="brand-title">
         <div class="section-head"><h2 id="brand-title" data-i="brandTitle">Brand guidelines generator</h2><span class="small" data-i="brandLocal">Local to this browser</span></div>
