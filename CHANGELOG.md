@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — Studio preview
+- 2027-01-01: Add local Light, Dark and System appearance preferences for the Studio interface, independent of artwork colours.
 
 - Add bilingual print setup: independent physical/pixel trim dimensions, PPI, configurable per-edge bleed and safe margins, visual geometry preview, raster-size guidance and downloadable JSON specification (not print-ready artwork).
 
