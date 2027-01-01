@@ -8,7 +8,7 @@ Dependency-free JavaScript utilities for design systems, brand workflows and mul
 
 [DAWA STUDIO — Creative Intelligence](https://dawastudio.com) · [Creator portfolio](https://www.behance.net/mohameddawa) · [Brand asset guidance](BRAND_ASSETS.md)
 
-[Open DAWA Design Engine Studio](https://mohameddawa.github.io/dawa-design-engine/) — the free bilingual browser workspace. It supports live palettes, contrast, type and spacing scales, RTL preview, layout grids, artboard sizing, CSS/JSON export, local persistence, named project snapshots with portable JSON backups, and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
+[Open DAWA Design Engine Studio](https://mohameddawa.github.io/dawa-design-engine/) — the free bilingual browser workspace. It supports Light, Dark and System interface appearance preferences, live palettes, contrast, type and spacing scales, RTL preview, layout grids, artboard sizing, CSS/JSON export, local persistence, named project snapshots with portable JSON backups, and shareable settings. See [playground documentation](playground/README.md) for verification and deployment.
 
 ## Installation
 
