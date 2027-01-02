@@ -166,6 +166,22 @@ try{
   await other.close();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile layout must not overflow');
+  // Verify appearance in the Arabic mobile workspace, not only desktop English.
+  await page.locator('#studio-theme').selectOption('dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('#studio-theme option[value=dark]').textContent(),'داكن');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'dark RTL mobile layout must not overflow');
+  await page.locator('#studio-theme').focus();
+  assert.equal(await page.locator('#studio-theme').evaluate(el=>document.activeElement===el),true);
+  await page.locator('#studio-theme').press('Home');
+  await page.locator('#studio-theme').press('Enter');
+  assert.equal(await page.locator('#studio-theme').inputValue(),'system');
+  await page.locator('#studio-theme').selectOption('dark');
+  await page.reload();
+  await page.locator('#ramp .swatch').last().waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ar');
+  await page.locator('#studio-theme').selectOption('light');
   await page.screenshot({path:'playground-mobile.png',fullPage:true});
   await page.locator('#clear-brief').click();
   assert.equal(await page.locator('#brief-name').inputValue(),'');
