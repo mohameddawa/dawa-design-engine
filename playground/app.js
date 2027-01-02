@@ -23,6 +23,24 @@ Object.assign(words.en,{"canvasTitle":"Artboard & export lab","jumpArtboard":"Cr
 Object.assign(words.ar,{"canvasTitle":"لوحة التصميم والتصدير","jumpArtboard":"أنشئ لوحة تصميم ↓","exportPreset":"مقاس جاهز","customSize":"نسبة وعرض مخصصان","squareSize":"مربع · 1080 × 1080","portraitSize":"طولي · 1080 × 1350","storySize":"قصة · 1080 × 1920","landscapeSize":"عرضي · 1920 × 1080","artboardCard":"بطاقة لوحة الألوان","artboardIntro":"أنشئ بطاقة ألوان قابلة للمشاركة من ألوانك الحالية. اختر المقاس ثم خصص النص ونزّل التصميم.","artboardTitle":"عنوان قصير","artboardCaption":"وصف قصير","artboardFormat":"صيغة الملف","artboardPreview":"معاينة بطاقة الألوان","artboardDefaultTitle":"نظام ألوانك","artboardDefaultCaption":"لوحة ألوان لهوية متناسقة.","artboardPrivacy":"النص مؤقت ويبقى في المتصفح. المخرجات صور RGB غير شفافة وليست ملفات جاهزة للطباعة. الحد الأقصى: 8192 بكسل لكل ضلع و16 ميجابكسل.","artboardDownload":"تنزيل التصميم","artboardTooLarge":"اختر أبعاداً أصغر لتصدير التصميم.","artboardError":"تعذر إنشاء الصورة في المتصفح. جرّب مقاساً أصغر أو PNG.","artboardDone":"تم طلب تنزيل التصميم."});
 Object.assign(words.en,{"printTitle":"Print setup","printPlanning":"Production planning","printIntro":"Plan independent trim dimensions, bleed and safe area at your required raster resolution. Confirm these settings with your printer.","printUnit":"Trim unit","printWidth":"Trim width","printHeight":"Trim height","printPpi":"Resolution (PPI)","printBleed":"Bleed per edge (mm)","printSafe":"Safe margin per edge (mm)","printTrim":"Trim size","printTotal":"Size including bleed","printSafeSize":"Safe area","printLegendBleed":"Bleed","printNote":"Values are interpreted in the selected unit; pixel sizes are rounded. PPI is for raster detail, not printer DPI. This is a geometry plan, not a print-ready artwork or CMYK conversion. Settings are temporary.","printDownload":"Download print specification (JSON)","jumpPrint":"Plan print sizes ↓","printInvalid":"Enter valid positive dimensions, an integer PPI from 1 to 2,400 and margins that leave a positive safe area. Pixel inputs must be whole numbers.","printOverLimit":"This geometry is valid, but the full raster dimensions exceed the Studio image-export limit. Use the specification in your production software.","printWithinLimit":"The calculated full raster dimensions are within the Studio's size limit. This does not certify a print-ready file."});
 Object.assign(words.ar,{"printTitle":"إعداد الطباعة","printPlanning":"تخطيط الإنتاج","printIntro":"خطط لمقاس القص المستقل وهوامش النزف والأمان بدقة الصور المطلوبة. تأكد من المواصفات مع جهة الطباعة.","printUnit":"وحدة مقاس القص","printWidth":"عرض القص","printHeight":"ارتفاع القص","printPpi":"الدقة (بكسل/بوصة PPI)","printBleed":"نزف لكل جانب (مم)","printSafe":"هامش أمان لكل جانب (مم)","printTrim":"مقاس القص","printTotal":"المقاس شاملاً النزف","printSafeSize":"منطقة الأمان","printLegendBleed":"النزف","printNote":"تُفسّر القيم بالوحدة المختارة وتُقرّب أبعاد البكسل. PPI يخص دقة الصورة وليس DPI للطابعة. هذه مواصفات هندسية وليست ملفاً جاهزاً للطباعة أو تحويلاً إلى CMYK. الإعدادات مؤقتة.","printDownload":"تنزيل مواصفات الطباعة (JSON)","jumpPrint":"خطط لمقاسات الطباعة ↓","printInvalid":"أدخل أبعاداً موجبة ودقة صحيحة من 1 إلى 2400 وهوامش تترك مساحة أمان موجبة. يجب أن تكون قيم البكسل أعداداً صحيحة.","printOverLimit":"الأبعاد الهندسية صالحة، لكن الصورة الكاملة تتجاوز حد التصدير في Studio. استخدم المواصفات في برنامج الإنتاج.","printWithinLimit":"أبعاد الصورة الكاملة المحسوبة ضمن حد المقاس في Studio. هذا لا يعني أن الملف جاهز للطباعة."});
+Object.assign(words.en,{themeLabel:'Appearance',themeSystem:'System',themeLight:'Light',themeDark:'Dark'});
+Object.assign(words.ar,{themeLabel:'المظهر',themeSystem:'النظام',themeLight:'فاتح',themeDark:'داكن'});
+const themeKey='dawa-studio-theme';
+const themeSelect=$('studio-theme');
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let theme='system';
+try{const saved=localStorage.getItem(themeKey);if(['system','light','dark'].includes(saved))theme=saved;}catch{}
+function applyTheme(){
+  document.documentElement.dataset.theme=theme==='system'?(systemTheme.matches?'dark':'light'):theme;
+  themeSelect.value=theme;
+}
+themeSelect.addEventListener('change',()=>{
+  theme=themeSelect.value;
+  try{localStorage.setItem(themeKey,theme);}catch{}
+  applyTheme();
+});
+systemTheme.addEventListener('change',applyTheme);
+applyTheme();
 const storageKey='dawa-studio-v1';
 function readSaved(){
   const shared=location.hash.startsWith('#state=')?decodeState(location.hash.slice(7)):null;
